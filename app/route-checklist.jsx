@@ -12,14 +12,26 @@ function readProgress() {
   } catch {
     // Malformed data and blocked storage both start with an empty checklist.
   }
-  return emptyProgress;
+  return null;
+}
+
+function returnToStart() {
+  const { pathname, search, hash } = window.location;
+  if (hash) window.history.replaceState(window.history.state, '', pathname + search);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function nextVisibleTask(tasks, completed) {
   const lastChecked = [...completed].at(-1);
   const position = tasks.findIndex((task) => task.id === lastChecked);
+  const currentStop = tasks[position]?.stopId;
+  const earlierRequired = tasks.find((task, index) =>
+    index < position && task.stopId === currentStop && task.required && !completed.has(task.id),
+  );
 
-  return tasks.slice(position + 1).find((task) => task.visible && !completed.has(task.id));
+  return earlierRequired ?? tasks.slice(position + 1).find(
+    (task) => task.visible && !completed.has(task.id),
+  );
 }
 
 function Tasks({ tasks, completed, toggle }) {
@@ -91,13 +103,20 @@ export default function RouteChecklist({ stops }) {
 
   useEffect(() => {
     const stored = readProgress();
-    setSavedProgress((previous) => previous ?? stored);
+    setSavedProgress((previous) => previous ?? stored ?? emptyProgress);
+
+    const navigation = window.performance.getEntriesByType('navigation')[0];
+    if (stored?.size === 0 && navigation?.type === 'reload') {
+      window.history.scrollRestoration = 'manual';
+      returnToStart();
+    }
   }, []);
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
 
   const tasks = stops.flatMap(({ id: stopId, route = [], bonuses = [], finds = [] }) => [
-    ...[...route, ...bonuses].map(({ id }) => ({ id, stopId, visible: true })),
+    ...route.map(({ id }) => ({ id, stopId, visible: true, required: true })),
+    ...bonuses.map(({ id }) => ({ id, stopId, visible: true })),
     ...finds.map(({ id }) => ({ id, stopId, visible: openFinds.has(stopId) })),
   ]);
 
@@ -112,7 +131,7 @@ export default function RouteChecklist({ stops }) {
   }
 
   function toggle(id) {
-    const next = new Set(savedProgress ?? readProgress());
+    const next = new Set(savedProgress ?? readProgress() ?? emptyProgress);
     const checking = !next.has(id);
     if (checking) next.add(id);
     else next.delete(id);
@@ -122,6 +141,11 @@ export default function RouteChecklist({ stops }) {
       window.localStorage.setItem(storageKey, JSON.stringify([...next]));
     } catch {
       // Keep the checklist usable for this visit if the browser refuses the write.
+    }
+
+    if (next.size === 0) {
+      returnToStart();
+      return;
     }
 
     const upcoming = checking ? nextVisibleTask(tasks, next) : undefined;

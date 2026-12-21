@@ -199,8 +199,6 @@ progress {
   background: #211f17;
 }
 
-.stop:target { outline: 1px solid var(--gold); }
-
 .stop-header {
   display: flex;
   align-items: start;
