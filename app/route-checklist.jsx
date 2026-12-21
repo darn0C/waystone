@@ -15,22 +15,11 @@ function readProgress() {
   return emptyProgress;
 }
 
-function centerNextTask(checkbox) {
-  const checklist = checkbox.closest('.stops');
-  const checkboxes = Array.from(checklist.querySelectorAll('.task input[type="checkbox"]'));
-  const position = checkboxes.indexOf(checkbox);
-  const next = checkboxes.slice(position + 1).find((candidate) => {
-    const disclosure = candidate.closest('details');
-    return !candidate.checked && (!disclosure || disclosure.open);
-  });
+function nextVisibleTask(tasks, completed) {
+  const lastChecked = [...completed].at(-1);
+  const position = tasks.findIndex((task) => task.id === lastChecked);
 
-  if (next) {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    next.closest('label').scrollIntoView({
-      block: 'center',
-      behavior: reduceMotion ? 'instant' : 'smooth',
-    });
-  }
+  return tasks.slice(position + 1).find((task) => task.visible && !completed.has(task.id));
 }
 
 function Tasks({ tasks, completed, toggle }) {
@@ -42,7 +31,7 @@ function Tasks({ tasks, completed, toggle }) {
             <input
               type="checkbox"
               checked={completed.has(id)}
-              onChange={(event) => toggle(id, event.currentTarget)}
+              onChange={() => toggle(id)}
             />
             <span className="task-text">{text}</span>
             {reward && <span className="reward">{reward}</span>}
@@ -53,7 +42,7 @@ function Tasks({ tasks, completed, toggle }) {
   );
 }
 
-function Stop({ stop, current, finished, taskProps }) {
+function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
   const { id, name, visit, area, route, bonuses, finds } = stop;
 
   return (
@@ -65,8 +54,8 @@ function Stop({ stop, current, finished, taskProps }) {
             <p>{area}</p>
           </div>
           {current && <span className="stop-status">Next up</span>}
-          {finished && <span className="stop-status finished">Complete</span>}
-          {!route && <span className="stop-status optional">Optional zone</span>}
+          {finished && !current && <span className="stop-status finished">Complete</span>}
+          {!route && !current && <span className="stop-status optional">Optional zone</span>}
         </header>
 
         {route && <Tasks tasks={route} {...taskProps} />}
@@ -79,7 +68,11 @@ function Stop({ stop, current, finished, taskProps }) {
         )}
 
         {finds && (
-          <details className="finds" open={!route && !bonuses ? true : undefined}>
+          <details
+            className="finds"
+            open={findsOpen}
+            onToggle={(event) => toggleFinds(id, event.currentTarget.open)}
+          >
             <summary>Optional finds <span>{finds.length}</span></summary>
             <Tasks tasks={finds} {...taskProps} />
           </details>
@@ -91,6 +84,9 @@ function Stop({ stop, current, finished, taskProps }) {
 
 export default function RouteChecklist({ stops }) {
   const [savedProgress, setSavedProgress] = useState(null);
+  const [openFinds, setOpenFinds] = useState(() => new Set(
+    stops.filter((stop) => stop.finds && !stop.route && !stop.bonuses).map((stop) => stop.id),
+  ));
   const completed = savedProgress ?? emptyProgress;
 
   useEffect(() => {
@@ -100,7 +96,22 @@ export default function RouteChecklist({ stops }) {
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
 
-  function toggle(id, checkbox) {
+  const tasks = stops.flatMap(({ id: stopId, route = [], bonuses = [], finds = [] }) => [
+    ...[...route, ...bonuses].map(({ id }) => ({ id, stopId, visible: true })),
+    ...finds.map(({ id }) => ({ id, stopId, visible: openFinds.has(stopId) })),
+  ]);
+
+  function toggleFinds(stopId, open) {
+    setOpenFinds((previous) => {
+      if (previous.has(stopId) === open) return previous;
+      const next = new Set(previous);
+      if (open) next.add(stopId);
+      else next.delete(stopId);
+      return next;
+    });
+  }
+
+  function toggle(id) {
     const next = new Set(savedProgress ?? readProgress());
     const checking = !next.has(id);
     if (checking) next.add(id);
@@ -113,7 +124,14 @@ export default function RouteChecklist({ stops }) {
       // Keep the checklist usable for this visit if the browser refuses the write.
     }
 
-    if (checking) centerNextTask(checkbox);
+    const upcoming = checking ? nextVisibleTask(tasks, next) : undefined;
+    if (upcoming) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('step-' + upcoming.id)?.scrollIntoView({
+        block: 'center',
+        behavior: reduceMotion ? 'instant' : 'smooth',
+      });
+    }
   }
 
   const routeCount = routeTasks.filter((task) => completed.has(task.id)).length;
@@ -121,7 +139,7 @@ export default function RouteChecklist({ stops }) {
   const finishedStops = new Set(
     stops.filter((stop) => stop.route?.every((task) => completed.has(task.id))).map((stop) => stop.id),
   );
-  const activeStop = stops.find((stop) => stop.route && !finishedStops.has(stop.id))?.id;
+  const activeStop = nextVisibleTask(tasks, completed)?.stopId;
   const taskProps = { completed, toggle };
 
   return (
@@ -180,6 +198,8 @@ export default function RouteChecklist({ stops }) {
                   stop={stop}
                   current={stop.id === activeStop}
                   finished={finishedStops.has(stop.id)}
+                  findsOpen={openFinds.has(stop.id)}
+                  toggleFinds={toggleFinds}
                   taskProps={taskProps}
                 />
               ))}
