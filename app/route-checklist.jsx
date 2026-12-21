@@ -1,6 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+const storageKey = 'waystone:poe2:act-1:progress:v1';
+const emptyProgress = new Set();
+
+function readProgress() {
+  try {
+    const ids = JSON.parse(window.localStorage.getItem(storageKey));
+    if (Array.isArray(ids)) return new Set(ids.filter((id) => typeof id === 'string'));
+  } catch {
+    // Malformed data and blocked storage both start with an empty checklist.
+  }
+  return emptyProgress;
+}
 
 function Tasks({ tasks, completed, toggle }) {
   return (
@@ -55,15 +68,25 @@ function Stop({ stop, current, finished, taskProps }) {
 }
 
 export default function RouteChecklist({ stops }) {
-  const [completed, setCompleted] = useState(() => new Set());
+  const [savedProgress, setSavedProgress] = useState(null);
+  const completed = savedProgress ?? emptyProgress;
+
+  useEffect(() => {
+    const stored = readProgress();
+    setSavedProgress((previous) => previous ?? stored);
+  }, []);
 
   function toggle(id) {
-    setCompleted((previous) => {
-      const next = new Set(previous);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    const next = new Set(savedProgress ?? readProgress());
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+
+    setSavedProgress(next);
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify([...next]));
+    } catch {
+      // Keep the checklist usable for this visit if the browser refuses the write.
+    }
   }
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
