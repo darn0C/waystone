@@ -1,0 +1,149 @@
+'use client';
+
+import { useState } from 'react';
+
+function Tasks({ tasks, completed, toggle }) {
+  return (
+    <ul className="tasks">
+      {tasks.map(({ id, text, reward }) => (
+        <li key={id}>
+          <label className="task">
+            <input type="checkbox" checked={completed.has(id)} onChange={() => toggle(id)} />
+            <span className="task-text">{text}</span>
+            {reward && <span className="reward">{reward}</span>}
+          </label>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Stop({ stop, current, finished, taskProps }) {
+  const { id, name, visit, area, route, bonuses, finds } = stop;
+
+  return (
+    <li id={id} className="stop" data-current={current || undefined}>
+      <section aria-labelledby={id + '-title'}>
+        <header className="stop-header">
+          <div>
+            <h3 id={id + '-title'}>{name}{visit && <span> · {visit}</span>}</h3>
+            <p>{area}</p>
+          </div>
+          {current && <span className="stop-status">Next up</span>}
+          {finished && <span className="stop-status finished">Complete</span>}
+          {!route && <span className="stop-status optional">Optional zone</span>}
+        </header>
+
+        {route && <Tasks tasks={route} {...taskProps} />}
+
+        {bonuses && (
+          <div className="bonuses">
+            <h4>Optional rewards</h4>
+            <Tasks tasks={bonuses} {...taskProps} />
+          </div>
+        )}
+
+        {finds && (
+          <details className="finds" open={!route && !bonuses ? true : undefined}>
+            <summary>Optional finds <span>{finds.length}</span></summary>
+            <Tasks tasks={finds} {...taskProps} />
+          </details>
+        )}
+      </section>
+    </li>
+  );
+}
+
+export default function RouteChecklist({ stops }) {
+  const [completed, setCompleted] = useState(() => new Set());
+
+  function toggle(id) {
+    setCompleted((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  const routeTasks = stops.flatMap((stop) => stop.route ?? []);
+  const routeCount = routeTasks.filter((task) => completed.has(task.id)).length;
+  const routeFinished = routeCount === routeTasks.length;
+  const finishedStops = new Set(
+    stops.filter((stop) => stop.route?.every((task) => completed.has(task.id))).map((stop) => stop.id),
+  );
+  const activeStop = stops.find((stop) => stop.route && !finishedStops.has(stop.id))?.id;
+  const taskProps = { completed, toggle };
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="shell header-content">
+          <a href="#top" className="brand"><span className="brand-mark" aria-hidden="true" />Waystone</a>
+          <div className="progress-group">
+            <span role="status">{routeFinished ? 'Act 1 complete' : routeCount + ' / ' + routeTasks.length + ' route steps'}</span>
+            <progress aria-label="Act 1 main route progress" value={routeCount} max={routeTasks.length} />
+          </div>
+        </div>
+      </header>
+
+      <main className="shell layout" id="top">
+        <aside className="sidebar" aria-label="Zone navigation">
+          <nav aria-labelledby="zone-nav-title">
+            <h2 className="eyebrow" id="zone-nav-title">Zone index</h2>
+            <ol>
+              {stops.map((stop) => (
+                <li key={stop.id}>
+                  <a
+                    href={'#' + stop.id}
+                    aria-current={stop.id === activeStop ? 'step' : undefined}
+                    className={!stop.route ? 'optional-link' : undefined}
+                  >
+                    <span className="zone-icon" aria-hidden="true">
+                      {finishedStops.has(stop.id) ? '✓' : stop.route ? '·' : '◇'}
+                    </span>
+                    <span>{stop.visit ?? stop.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+
+        <div className="route-column">
+          <section className="hero" aria-labelledby="act-title">
+            <div className="hero-content">
+              <p className="eyebrow">Path of Exile 2 · Campaign 1.0</p>
+              <h1 id="act-title">Act 1 <span>Ogham</span></h1>
+              <p>The Riverbank to the Vastiri Outskirts</p>
+            </div>
+          </section>
+
+          <section aria-labelledby="checklist-title" className="checklist">
+            <div className="checklist-heading">
+              <h2 id="checklist-title">Route checklist</h2>
+              <a href="#zone-nav-title" className="zone-jump">Zone index</a>
+            </div>
+            <ol className="stops">
+              {stops.map((stop) => (
+                <Stop
+                  key={stop.id}
+                  stop={stop}
+                  current={stop.id === activeStop}
+                  finished={finishedStops.has(stop.id)}
+                  taskProps={taskProps}
+                />
+              ))}
+            </ol>
+          </section>
+
+          <footer className="sources">
+            <a href="https://poe2db.tw/us/Act_1">PoE2DB</a>
+            <a href="https://pathofexile.gg/path-of-exile-2-act-1-walkthrough/">1.0 walkthrough</a>
+            <a href="https://mobalytics.gg/poe-2/guides/campaign-layout-act-1">Zone layouts</a>
+          </footer>
+        </div>
+      </main>
+    </>
+  );
+}
