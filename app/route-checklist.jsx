@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const storageKey = 'waystone:poe2:act-1:progress:v1';
 const emptyProgress = new Set();
@@ -15,9 +15,13 @@ function readProgress() {
   return null;
 }
 
-function returnToStart() {
+function clearZoneJump() {
   const { pathname, search, hash } = window.location;
   if (hash) window.history.replaceState(window.history.state, '', pathname + search);
+}
+
+function returnToStart() {
+  clearZoneJump();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -100,16 +104,14 @@ export default function RouteChecklist({ stops }) {
     stops.filter((stop) => stop.finds && !stop.route && !stop.bonuses).map((stop) => stop.id),
   ));
   const completed = savedProgress ?? emptyProgress;
+  const resumeOnReload = useRef(false);
 
   useEffect(() => {
     const stored = readProgress();
-    setSavedProgress((previous) => previous ?? stored ?? emptyProgress);
-
     const navigation = window.performance.getEntriesByType('navigation')[0];
-    if (stored?.size === 0 && navigation?.type === 'reload') {
-      window.history.scrollRestoration = 'manual';
-      returnToStart();
-    }
+    resumeOnReload.current = stored !== null && navigation?.type === 'reload';
+    if (resumeOnReload.current) window.history.scrollRestoration = 'manual';
+    setSavedProgress((previous) => previous ?? stored ?? emptyProgress);
   }, []);
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
@@ -119,6 +121,25 @@ export default function RouteChecklist({ stops }) {
     ...bonuses.map(({ id }) => ({ id, stopId, visible: true })),
     ...finds.map(({ id }) => ({ id, stopId, visible: openFinds.has(stopId) })),
   ]);
+
+  const upcomingTask = nextVisibleTask(tasks, completed);
+  const upcomingId = upcomingTask?.id;
+
+  useEffect(() => {
+    if (!savedProgress || !resumeOnReload.current) return;
+    resumeOnReload.current = false;
+
+    if (savedProgress.size === 0) {
+      returnToStart();
+      return;
+    }
+
+    clearZoneJump();
+    const resumeId = upcomingId ?? [...savedProgress].at(-1);
+    const step = document.getElementById('step-' + resumeId);
+    const target = step?.getClientRects().length ? step : step?.closest('.stop');
+    target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [savedProgress, upcomingId]);
 
   function toggleFinds(stopId, open) {
     setOpenFinds((previous) => {
@@ -163,7 +184,7 @@ export default function RouteChecklist({ stops }) {
   const finishedStops = new Set(
     stops.filter((stop) => stop.route?.every((task) => completed.has(task.id))).map((stop) => stop.id),
   );
-  const activeStop = nextVisibleTask(tasks, completed)?.stopId;
+  const activeStop = upcomingTask?.stopId;
   const taskProps = { completed, toggle };
 
   return (
