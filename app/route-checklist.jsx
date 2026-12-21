@@ -169,14 +169,14 @@ export default function RouteChecklist({ stops }) {
       return;
     }
 
-    const upcoming = checking ? nextVisibleTask(tasks, next) : undefined;
-    if (upcoming) {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.getElementById('step-' + upcoming.id)?.scrollIntoView({
-        block: 'center',
-        behavior: reduceMotion ? 'instant' : 'smooth',
-      });
-    }
+    const upcoming = nextVisibleTask(tasks, next);
+    if (!upcoming) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('step-' + upcoming.id)?.scrollIntoView({
+      block: 'center',
+      behavior: reduceMotion ? 'instant' : 'smooth',
+    });
   }
 
   const routeCount = routeTasks.filter((task) => completed.has(task.id)).length;
