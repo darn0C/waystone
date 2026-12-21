@@ -20,7 +20,7 @@ function Tasks({ tasks, completed, toggle }) {
     <ul className="tasks">
       {tasks.map(({ id, text, reward }) => (
         <li key={id}>
-          <label className="task">
+          <label className="task" id={'step-' + id}>
             <input type="checkbox" checked={completed.has(id)} onChange={() => toggle(id)} />
             <span className="task-text">{text}</span>
             {reward && <span className="reward">{reward}</span>}
@@ -76,10 +76,13 @@ export default function RouteChecklist({ stops }) {
     setSavedProgress((previous) => previous ?? stored);
   }, []);
 
+  const routeTasks = stops.flatMap((stop) => stop.route ?? []);
+
   function toggle(id) {
     const next = new Set(savedProgress ?? readProgress());
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
+    const checking = !next.has(id);
+    if (checking) next.add(id);
+    else next.delete(id);
 
     setSavedProgress(next);
     try {
@@ -87,9 +90,23 @@ export default function RouteChecklist({ stops }) {
     } catch {
       // Keep the checklist usable for this visit if the browser refuses the write.
     }
+
+    if (checking) {
+      const position = routeTasks.findIndex((task) => task.id === id);
+      const nextTask = position < 0
+        ? undefined
+        : routeTasks.slice(position + 1).find((task) => !next.has(task.id));
+
+      if (nextTask) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.getElementById('step-' + nextTask.id)?.scrollIntoView({
+          block: 'center',
+          behavior: reduceMotion ? 'instant' : 'smooth',
+        });
+      }
+    }
   }
 
-  const routeTasks = stops.flatMap((stop) => stop.route ?? []);
   const routeCount = routeTasks.filter((task) => completed.has(task.id)).length;
   const routeFinished = routeCount === routeTasks.length;
   const finishedStops = new Set(
