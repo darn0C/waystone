@@ -15,13 +15,35 @@ function readProgress() {
   return emptyProgress;
 }
 
+function centerNextTask(checkbox) {
+  const checklist = checkbox.closest('.stops');
+  const checkboxes = Array.from(checklist.querySelectorAll('.task input[type="checkbox"]'));
+  const position = checkboxes.indexOf(checkbox);
+  const next = checkboxes.slice(position + 1).find((candidate) => {
+    const disclosure = candidate.closest('details');
+    return !candidate.checked && (!disclosure || disclosure.open);
+  });
+
+  if (next) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    next.closest('label').scrollIntoView({
+      block: 'center',
+      behavior: reduceMotion ? 'instant' : 'smooth',
+    });
+  }
+}
+
 function Tasks({ tasks, completed, toggle }) {
   return (
     <ul className="tasks">
       {tasks.map(({ id, text, reward }) => (
         <li key={id}>
           <label className="task" id={'step-' + id}>
-            <input type="checkbox" checked={completed.has(id)} onChange={() => toggle(id)} />
+            <input
+              type="checkbox"
+              checked={completed.has(id)}
+              onChange={(event) => toggle(id, event.currentTarget)}
+            />
             <span className="task-text">{text}</span>
             {reward && <span className="reward">{reward}</span>}
           </label>
@@ -78,7 +100,7 @@ export default function RouteChecklist({ stops }) {
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
 
-  function toggle(id) {
+  function toggle(id, checkbox) {
     const next = new Set(savedProgress ?? readProgress());
     const checking = !next.has(id);
     if (checking) next.add(id);
@@ -91,20 +113,7 @@ export default function RouteChecklist({ stops }) {
       // Keep the checklist usable for this visit if the browser refuses the write.
     }
 
-    if (checking) {
-      const position = routeTasks.findIndex((task) => task.id === id);
-      const nextTask = position < 0
-        ? undefined
-        : routeTasks.slice(position + 1).find((task) => !next.has(task.id));
-
-      if (nextTask) {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.getElementById('step-' + nextTask.id)?.scrollIntoView({
-          block: 'center',
-          behavior: reduceMotion ? 'instant' : 'smooth',
-        });
-      }
-    }
+    if (checking) centerNextTask(checkbox);
   }
 
   const routeCount = routeTasks.filter((task) => completed.has(task.id)).length;
