@@ -98,8 +98,14 @@ progress {
   top: calc(var(--header-height) + 27px);
   padding: 14px 8px 12px 1px;
   max-height: calc(100dvh - var(--header-height) - 42px);
-  overflow: auto;
-  scrollbar-width: thin;
+  display: flex;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
 }
 
 .eyebrow {
@@ -115,7 +121,8 @@ progress {
   margin-bottom: 12px;
 }
 
-.sidebar a {
+.zone-list a,
+.sidebar .act-index-link {
   min-height: 33px;
   display: grid;
   grid-template-columns: 16px 1fr;
@@ -136,7 +143,75 @@ progress {
   color: var(--gold);
 }
 
-.sidebar .optional-link { padding-inline-start: 22px; }
+.act-index {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.act-index > li { flex-shrink: 0; }
+
+.act-index > [data-expanded] {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.act-index > li + li { margin-block-start: 6px; }
+
+.sidebar .act-index-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  flex-shrink: 0;
+  border-color: var(--line);
+  background: var(--panel);
+  color: #efeadc;
+  font-weight: 650;
+}
+
+.sidebar .act-index-link:hover,
+.sidebar .act-index-link[aria-current="page"] {
+  border-color: #5d4d33;
+  color: var(--gold);
+}
+
+.act-index-name {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.act-index-chevron {
+  display: grid;
+  place-items: center;
+  flex: 0 0 16px;
+  height: 16px;
+}
+
+.act-index-chevron::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateX(-1px) rotate(-45deg);
+}
+
+.act-index-link[aria-current="page"] .act-index-chevron::before {
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.zone-list {
+  margin: 5px 0 8px 18px;
+  padding-inline-end: 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+
+.zone-list .optional-link { padding-inline-start: 22px; }
 .zone-icon { color: var(--green); }
 
 .sidebar a[data-permanent-upgrade]:not([aria-current]) {
@@ -151,10 +226,11 @@ progress {
   border: 1px solid #534734;
   border-radius: 12px;
   overflow: hidden;
-  background:
-    linear-gradient(90deg, #151510 5%, #151510c9 40%, #15151018 100%),
-    linear-gradient(0deg, #1414109c, transparent 56%),
-    #27261d url("/ogham.webp") center 55% / cover;
+  background: linear-gradient(115deg, #171a13 12%, #2f3424 70%, #22271d);
+}
+
+.hero[data-act="2"] {
+  background: linear-gradient(115deg, #1b1912 12%, #453422 70%, #30271c);
 }
 
 .hero-content { padding: 28px 30px; }
@@ -320,14 +396,35 @@ progress {
 
 .finds .task { padding-inline-start: 10px; }
 
-.sources {
+.next-act {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding: 17px 3px 3px;
-  font-size: .85rem;
-  color: var(--muted);
-  text-underline-offset: 3px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-block: 24px 8px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  text-decoration: none;
+}
+
+.next-act strong {
+  display: block;
+  margin-top: 4px;
+  font: 1.3rem Georgia, serif;
+}
+
+.next-act-chevron {
+  font-size: 1.75rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.next-act:hover,
+.next-act[data-act-complete] {
+  border-color: var(--gold);
+  background: #292418;
 }
 
 @media (max-width: 880px) {
@@ -340,8 +437,7 @@ progress {
   .shell { width: calc(100% - 24px); }
   .layout { display: flex; flex-direction: column-reverse; padding-block: 12px; }
   .route-column, .sidebar { width: 100%; }
-  .sidebar { position: static; max-height: none; overflow: visible; }
-  .sidebar ol { columns: 2 145px; }
+  .sidebar { position: static; max-height: none; }
   .zone-jump { display: inline; color: var(--gold); font-size: .85rem; }
   #zone-nav-title { scroll-margin-top: calc(var(--header-height) + 12px); }
   .hero { min-height: 164px; }
@@ -352,4 +448,12 @@ progress {
   .task { display: grid; grid-template-columns: 16px minmax(0, 1fr); }
   .reward { grid-column: 2; justify-self: start; }
   .finds .task { padding-inline-start: 4px; }
+}
+
+@media (max-width: 430px) {
+  .header-content { gap: 8px; }
+  .brand { gap: 8px; font-size: 1.2rem; }
+  .brand-mark { width: 13px; height: 13px; }
+  .progress-group { font-size: .8rem; }
+  .progress-group progress { display: none; }
 }

@@ -1,12 +1,13 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { campaignActs } from './campaign';
 import { checklistTasks, nextVisibleTask, parseSavedProgress } from './checklist';
 
-const storageKey = 'waystone:poe2:act-1:progress:v1';
 const emptyProgress = new Set();
 
-function readProgress(stops) {
+function readProgress(stops, storageKey) {
   try {
     return parseSavedProgress(window.localStorage.getItem(storageKey), checklistTasks(stops));
   } catch {
@@ -104,7 +105,54 @@ function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
   );
 }
 
-export default function RouteChecklist({ stops }) {
+function ZoneIndex({ act, stops, activeStop, finishedStops }) {
+  return (
+    <aside className="sidebar">
+      <nav aria-labelledby="zone-nav-title">
+        <h2 className="eyebrow" id="zone-nav-title">Zone index</h2>
+        <ol className="act-index">
+          {campaignActs.map(({ number, name, href }) => {
+            const current = number === act.number;
+
+            return (
+              <li key={number} data-expanded={current || undefined}>
+                <Link className="act-index-link" href={current ? '#top' : href} aria-current={current ? 'page' : undefined}>
+                  <span>Act {number} <span className="act-index-name">· {name}</span></span>
+                  <span className="act-index-chevron" aria-hidden="true" />
+                </Link>
+                {current && (
+                  <ol className="zone-list" aria-label={'Act ' + number + ' zones'}>
+                    {stops.map((stop) => (
+                      <li key={stop.id}>
+                        <a
+                          href={'#' + stop.id}
+                          aria-current={stop.id === activeStop ? 'step' : undefined}
+                          className={!stop.route ? 'optional-link' : undefined}
+                          data-permanent-upgrade={isUpgradeDetour(stop) || undefined}
+                          aria-label={isUpgradeDetour(stop) ? stop.name + ' (permanent upgrade)' : undefined}
+                        >
+                          <span className="zone-icon" aria-hidden="true">
+                            {isUpgradeDetour(stop) ? '◆' : finishedStops.has(stop.id) ? '✓' : stop.route ? '·' : '◇'}
+                          </span>
+                          <span>{stop.visit ?? stop.name}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    </aside>
+  );
+}
+
+export default function RouteChecklist({ act, stops }) {
+  const actLabel = 'Act ' + act.number;
+  const nextAct = campaignActs.find(({ number }) => number === act.number + 1);
+  const storageKey = 'waystone:poe2:act-' + act.number + ':progress:v1';
   const [savedProgress, setSavedProgress] = useState(null);
   const [openFinds, setOpenFinds] = useState(() => new Set(
     stops.filter((stop) => stop.finds && !stop.route && !stop.upgrades && !stop.bonuses).map((stop) => stop.id),
@@ -113,13 +161,15 @@ export default function RouteChecklist({ stops }) {
   const resumeOnReload = useRef(false);
 
   useEffect(() => {
-    const stored = readProgress(stops);
+    const stored = readProgress(stops, storageKey);
     const navigation = window.performance.getEntriesByType('navigation')[0];
     resumeOnReload.current = stored !== null && navigation?.type === 'reload';
+    const scrollRestoration = window.history.scrollRestoration;
     if (resumeOnReload.current) window.history.scrollRestoration = 'manual';
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Read browser-only storage after hydration.
     setSavedProgress((previous) => previous ?? stored ?? emptyProgress);
-  }, [stops]);
+    return () => { window.history.scrollRestoration = scrollRestoration; };
+  }, [stops, storageKey]);
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
 
@@ -154,7 +204,7 @@ export default function RouteChecklist({ stops }) {
   }
 
   function toggle(id) {
-    const next = new Set(savedProgress ?? readProgress(stops) ?? emptyProgress);
+    const next = new Set(savedProgress ?? readProgress(stops, storageKey) ?? emptyProgress);
     const checking = !next.has(id);
     if (checking) next.add(id);
     else next.delete(id);
@@ -195,43 +245,21 @@ export default function RouteChecklist({ stops }) {
         <div className="shell header-content">
           <a href="#top" className="brand"><span className="brand-mark" aria-hidden="true" />Waystone</a>
           <div className="progress-group">
-            <span role="status">{routeFinished ? 'Act 1 complete' : routeCount + ' / ' + routeTasks.length + ' route steps'}</span>
-            <progress aria-label="Act 1 main route progress" value={routeCount} max={routeTasks.length} />
+            <span role="status">{routeFinished ? actLabel + ' complete' : routeCount + ' / ' + routeTasks.length + ' route steps'}</span>
+            <progress aria-label={actLabel + ' main route progress'} value={routeCount} max={routeTasks.length} />
           </div>
         </div>
       </header>
 
       <main className="shell layout" id="top">
-        <aside className="sidebar" aria-label="Zone navigation">
-          <nav aria-labelledby="zone-nav-title">
-            <h2 className="eyebrow" id="zone-nav-title">Zone index</h2>
-            <ol>
-              {stops.map((stop) => (
-                <li key={stop.id}>
-                  <a
-                    href={'#' + stop.id}
-                    aria-current={stop.id === activeStop ? 'step' : undefined}
-                    className={!stop.route ? 'optional-link' : undefined}
-                    data-permanent-upgrade={isUpgradeDetour(stop) || undefined}
-                    aria-label={isUpgradeDetour(stop) ? stop.name + ' (permanent upgrade)' : undefined}
-                  >
-                    <span className="zone-icon" aria-hidden="true">
-                      {isUpgradeDetour(stop) ? '◆' : finishedStops.has(stop.id) ? '✓' : stop.route ? '·' : '◇'}
-                    </span>
-                    <span>{stop.visit ?? stop.name}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </aside>
+        <ZoneIndex act={act} stops={stops} activeStop={activeStop} finishedStops={finishedStops} />
 
         <div className="route-column">
-          <section className="hero" aria-labelledby="act-title">
+          <section className="hero" data-act={act.number} aria-labelledby="act-title">
             <div className="hero-content">
               <p className="eyebrow">Path of Exile 2 · Campaign 1.0</p>
-              <h1 id="act-title">Act 1 <span>Ogham</span></h1>
-              <p>The Riverbank to Ogham Manor</p>
+              <h1 id="act-title">{actLabel} <span>{act.name}</span></h1>
+              <p>{act.summary}</p>
             </div>
           </section>
 
@@ -255,11 +283,15 @@ export default function RouteChecklist({ stops }) {
             </ol>
           </section>
 
-          <footer className="sources">
-            <a href="https://poe2db.tw/us/Act_1">PoE2DB</a>
-            <a href="https://pathofexile.gg/path-of-exile-2-act-1-walkthrough/">1.0 walkthrough</a>
-            <a href="https://mobalytics.gg/poe-2/guides/campaign-layout-act-1">Zone layouts</a>
-          </footer>
+          {nextAct && (
+            <Link className="next-act" href={nextAct.href} data-act-complete={routeFinished || undefined}>
+              <span>
+                <span className="eyebrow">Next act</span>
+                <strong>Act {nextAct.number} · {nextAct.name}</strong>
+              </span>
+              <span className="next-act-chevron" aria-hidden="true">›</span>
+            </Link>
+          )}
         </div>
       </main>
     </>

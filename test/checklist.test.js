@@ -9,12 +9,13 @@ function nextId(ids, visibleTasks = tasks) {
   return nextVisibleTask(visibleTasks, new Set(ids))?.id;
 }
 
-test('starts at the Riverbank and ends its required route at Count Geonor', () => {
+test('returns to Clearfell after Ogham Manor to finish the route', () => {
   assert.equal(nextId([]), 'starter-weapon');
   const required = tasks.filter((task) => task.required).map((task) => task.id);
-  assert.equal(required.at(-1), 'geonor');
-  assert.equal(nextId([...required, 'candlemass']), undefined);
-  assert.equal(tasks.some((task) => task.id === 'vastiri'), false);
+  assert.deepEqual(required.slice(-2), ['geonor', 'vastiri']);
+  assert.equal(nextId(required.slice(0, -1)), 'candlemass');
+  assert.equal(nextId([...required.slice(0, -1), 'candlemass']), 'vastiri');
+  assert.equal(nextId(required), undefined);
 });
 
 test('fills a required gap in the current zone before advancing', () => {
@@ -49,11 +50,11 @@ test('finishes visible detour finds before returning', () => {
   assert.equal(nextId(['revive-hooded-one', 'king-in-the-mists', 'spirit-gem'], expanded), 'farmlands-exit');
 });
 
-test('restores valid progress in order and drops the retired handoff', () => {
-  const stored = parseSavedProgress('["renly-intro","beira","vastiri","renly-intro",123]', tasks);
+test('preserves the restored town visit and drops unknown IDs', () => {
+  const stored = parseSavedProgress('["renly-intro","beira","missing-step","renly-intro",123]', tasks);
   assert.deepEqual([...stored], ['renly-intro', 'beira']);
   assert.equal(nextVisibleTask(tasks, stored)?.id, 'grelwood-exit');
-  assert.deepEqual([...parseSavedProgress('["vastiri"]', tasks)], []);
+  assert.deepEqual([...parseSavedProgress('["geonor","vastiri"]', tasks)], ['geonor', 'vastiri']);
 });
 
 test('handles an empty save and rejects malformed or missing data', () => {

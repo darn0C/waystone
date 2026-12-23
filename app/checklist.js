@@ -1,8 +1,8 @@
 export function checklistTasks(stops, openFinds = new Set()) {
-  return stops.flatMap(({ id: stopId, returnToStopId, route = [], upgrades = [], bonuses = [], finds = [] }) => [
-    ...route.map(({ id }) => ({ id, stopId, returnToStopId, visible: true, required: true })),
-    ...[...upgrades, ...bonuses].map(({ id }) => ({ id, stopId, returnToStopId, visible: true })),
-    ...finds.map(({ id }) => ({ id, stopId, returnToStopId, visible: openFinds.has(stopId) })),
+  return stops.flatMap(({ id: stopId, returnToStopId, routeGroup, route = [], upgrades = [], bonuses = [], finds = [] }) => [
+    ...route.map(({ id }) => ({ id, stopId, returnToStopId, routeGroup, visible: true, required: true })),
+    ...[...upgrades, ...bonuses].map(({ id }) => ({ id, stopId, returnToStopId, routeGroup, visible: true })),
+    ...finds.map(({ id }) => ({ id, stopId, returnToStopId, routeGroup, visible: openFinds.has(stopId) })),
   ]);
 }
 
@@ -29,11 +29,20 @@ export function nextVisibleTask(tasks, completed) {
   if (earlierRequired) return earlierRequired;
 
   const next = tasks.slice(position + 1).find((task) => task.visible && !completed.has(task.id));
-  if (currentTask?.returnToStopId && next?.stopId !== currentTask.stopId) {
+  if (currentTask?.returnToStopId && next?.stopId !== currentTask.stopId
+      && next?.returnToStopId !== currentTask.returnToStopId) {
     const returnStep = tasks.find((task) =>
       task.stopId === currentTask.returnToStopId && task.required && !completed.has(task.id),
     );
     if (returnStep) return returnStep;
+  }
+
+  const group = currentTask?.routeGroup;
+  if (group && next?.routeGroup !== group) {
+    const unfinishedBranch = tasks.find((task) =>
+      task.routeGroup === group && task.required && !completed.has(task.id),
+    );
+    if (unfinishedBranch) return unfinishedBranch;
   }
 
   return next;

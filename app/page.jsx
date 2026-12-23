@@ -1,3 +1,4 @@
+import { ogham } from './campaign';
 import { actOne } from './act-one';
 import RouteChecklist from './route-checklist';
 
@@ -7,5 +8,5 @@ export const metadata = {
 };
 
 export default function Home() {
-  return <RouteChecklist stops={actOne} />;
+  return <RouteChecklist act={ogham} stops={actOne} />;
 }
