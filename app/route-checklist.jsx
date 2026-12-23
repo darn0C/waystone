@@ -243,7 +243,7 @@ export default function RouteChecklist({ act, stops }) {
     <>
       <header className="site-header">
         <div className="shell header-content">
-          <a href="#top" className="brand"><span className="brand-mark" aria-hidden="true" />Waystone</a>
+          <Link href="/" className="brand"><span className="brand-mark" aria-hidden="true" />Waystone</Link>
           <div className="progress-group">
             <span role="status">{routeFinished ? actLabel + ' complete' : routeCount + ' / ' + routeTasks.length + ' route steps'}</span>
             <progress aria-label={actLabel + ' main route progress'} value={routeCount} max={routeTasks.length} />

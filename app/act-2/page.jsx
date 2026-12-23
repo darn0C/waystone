@@ -1,12 +1,17 @@
+import Link from 'next/link';
 import { vastiri } from '../campaign';
-import { actTwo } from '../act-two';
-import RouteChecklist from '../route-checklist';
+import LegacyCampaignRoute from '../legacy-campaign-route';
 
 export const metadata = {
   title: 'PoE 2 Act 2 · Waystone',
-  description: 'Follow the Vastiri campaign route, collect permanent upgrades, and find your first Ascendancy.',
+  alternates: { canonical: vastiri.href },
 };
 
-export default function ActTwo() {
-  return <RouteChecklist act={vastiri} stops={actTwo} />;
+export default function LegacyActTwo() {
+  return (
+    <main className="shell campaign-picker">
+      <LegacyCampaignRoute href={vastiri.href} />
+      <Link href={vastiri.href} className="campaign-option">Open the Act 2 checklist</Link>
+    </main>
+  );
 }

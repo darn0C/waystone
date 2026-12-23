@@ -69,6 +69,64 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
   background: var(--gold);
 }
 
+.campaign-picker {
+  max-width: 790px;
+  margin-block: clamp(42px, 12vh, 112px) 48px;
+}
+
+.campaign-picker h1 {
+  margin-bottom: 24px;
+  font: 500 clamp(2rem, 6vw, 3.6rem) / 1.08 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.campaign-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 14px;
+}
+
+.campaign-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 110px;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #786342;
+  border-radius: 9px;
+  background: #292418;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+
+a.campaign-option:hover {
+  border-color: var(--gold);
+  background: #322a1d;
+}
+
+.campaign-option strong {
+  display: block;
+  font: 500 1.45rem Georgia, serif;
+}
+
+.campaign-option-detail {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.campaign-option-arrow { color: var(--gold); font-size: 1.7rem; }
+
+.campaign-option:disabled {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--muted);
+}
+
 .progress-group {
   display: flex;
   align-items: center;
