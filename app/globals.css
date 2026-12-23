@@ -291,6 +291,10 @@ progress {
   background: linear-gradient(115deg, #1b1912 12%, #453422 70%, #30271c);
 }
 
+.hero[data-act="3"] {
+  background: linear-gradient(115deg, #181617 12%, #382b31 70%, #2a2023);
+}
+
 .hero-content { padding: 28px 30px; }
 
 .hero h1 {
