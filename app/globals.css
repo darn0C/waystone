@@ -184,11 +184,11 @@ progress {
 }
 
 .zone-list {
-  margin: 5px 0 8px 11px;
-  padding-inline-start: 6px;
-  border-inline-start: 1px solid var(--line);
+  margin: 5px 0 8px 18px;
+  padding-inline-end: 12px;
   overflow-y: auto;
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
 }
 
 .zone-list .optional-link { padding-inline-start: 22px; }
@@ -408,16 +408,6 @@ progress {
 .next-act[data-act-complete] {
   border-color: var(--gold);
   background: #292418;
-}
-
-.sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding: 17px 3px 3px;
-  font-size: .85rem;
-  color: var(--muted);
-  text-underline-offset: 3px;
 }
 
 @media (max-width: 880px) {

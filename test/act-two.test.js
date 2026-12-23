@@ -21,6 +21,11 @@ test('starts in the Outskirts and ends the required route at Jamanra', () => {
   }
 });
 
+test('visits the closed gates after rescuing Risu and before entering Traitor’s Passage', () => {
+  assert.equal(nextId('rudja', 'rescue-risu'), 'closed-gates-report');
+  assert.equal(nextId('rudja', 'rescue-risu', 'closed-gates-report'), 'halani-gates-exit');
+});
+
 test('returns to unfinished Horn branches when the Valley is done first', () => {
   assert.equal(nextId('ancient-seals', 'zalmarath'), 'lost-city-exit');
   assert.equal(nextId(...hornBranches.map((task) => task.id)), 'sound-the-horn');

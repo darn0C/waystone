@@ -292,10 +292,6 @@ export default function RouteChecklist({ act, stops }) {
               <span className="next-act-chevron" aria-hidden="true">›</span>
             </Link>
           )}
-
-          <footer className="sources">
-            {act.sources.map(({ name, href }) => <a key={href} href={href}>{name}</a>)}
-          </footer>
         </div>
       </main>
     </>

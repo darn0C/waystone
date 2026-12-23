@@ -17,7 +17,7 @@ export const actTwo = [
     name: 'The Ardura Caravan',
     area: 'Town',
     route: [
-      { id: 'caravan-map', text: 'Speak to Sekhema Asala. Once she reaches the Desert Map, use it to travel to Mawdun Quarry.' },
+      { id: 'caravan-map', text: 'Speak to the Hooded One and Sekhema Asala. Use the Desert Map to travel to Mawdun Quarry.' },
     ],
   },
   {
@@ -37,10 +37,19 @@ export const actTwo = [
     area: 'Level 18',
     route: [
       { id: 'rudja', text: 'Take the lift down and defeat Rudja, the Dread Engineer, in the Munitions Bunker.' },
-      { id: 'rescue-risu', text: 'Free Risu. Speak with her and Asala at the caravan, then travel to Traitor’s Passage.' },
+      { id: 'rescue-risu', text: 'Free and speak to Risu. Return to the lead cart, speak to Risu and Asala, then take the Desert Map to the Halani Gates.' },
     ],
     finds: [
       { id: 'essence-of-insulation', text: 'Free the imprisoned monster for an Essence of Insulation if you pass it.' },
+    ],
+  },
+  {
+    id: 'closed-halani-gates',
+    name: 'The Halani Gates',
+    visit: 'Closed Gates',
+    area: 'First visit · From the Desert Map',
+    route: [
+      { id: 'closed-gates-report', text: 'Approach Asala at the closed gates. Return to the caravan and speak to Risu, then Asala, to unlock Traitor’s Passage on the Desert Map.' },
     ],
   },
   {
@@ -63,7 +72,7 @@ export const actTwo = [
     area: 'Level 20',
     route: [
       { id: 'open-halani-gates', text: 'Summon Asala to open the gates. Follow her through the fortress.' },
-      { id: 'risen-king', text: 'Fight Jamanra, the Risen King. After he retreats, approach the sandstorm, then return to the caravan and speak to Zarka.' },
+      { id: 'risen-king', text: 'Fight Jamanra, the Risen King. After he retreats, approach the sandstorm, then return to the caravan. Speak to Zarka for the gem and Asala to unlock the three branches.' },
     ],
   },
   {
@@ -210,7 +219,7 @@ export const actTwo = [
     visit: 'Horn of the Vastiri',
     area: 'Town · After all three branches',
     route: [
-      { id: 'sound-the-horn', text: 'Collect the Horn of the Vastiri. Move the caravan back to the sandstorm, sound the horn at the front of the caravan, then use the Desert Map to travel to Deshar.' },
+      { id: 'sound-the-horn', text: 'Collect the Horn of the Vastiri. Select the Halani Gates on the Desert Map and sound the horn at the front of the caravan. Speak to Asala, then travel to Deshar.' },
     ],
   },
   {

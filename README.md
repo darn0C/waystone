@@ -14,10 +14,9 @@ PoE 2 coverage spans **Act 1 · Ogham** and **Act 2 · Vastiri**.
 ## Roadmap
 
 1. **Finish the six-act PoE 2 campaign.** Build Acts 3, 4, 5, and 6 as separate pull requests and check each route during a fresh run.
-2. **Add built-in zone notes.** Put small discoveries in the zone where they matter, such as currency bells in Arastas. Add layout screenshots where they make directions easier to follow.
-3. **Make creator guides shareable.** Let guide authors add their own notes to steps, such as buying a crossbow before leaving town or swapping gems before a boss. Give each guide a shareable link so readers can run the same route with those instructions alongside Waystone’s zone notes. Explore what fits static hosting before choosing a publishing format.
-4. **Add PoE 1 to the same site.** Reuse the checklist and navigation for PoE 1, with room for gem rewards, bandit choices, and game-specific quest decisions.
-5. **Show build progression alongside the route.** Add a sidebar with passive tree milestones and explore Path of Building import for both games. Start with the information players need while leveling, such as which nodes, gems, or gear to pick up next.
+2. **Make creator guides shareable.** Let guide authors add their own notes to steps, such as buying a crossbow before leaving town or swapping gems before a boss. Give each guide a shareable link so readers can run the same route with those instructions alongside Waystone’s permanent upgrades and optional finds. Explore what fits static hosting before choosing a publishing format.
+3. **Add PoE 1 to the same site.** Reuse the checklist and navigation for PoE 1, with room for gem rewards, bandit choices, and game-specific quest decisions.
+4. **Show build progression alongside the route.** Add a sidebar with passive tree milestones and explore Path of Building import for both games. Start with the information players need while leveling, such as which nodes, gems, or gear to pick up next.
 
 ## Local development
 
@@ -34,7 +33,7 @@ Open [Act 1](http://localhost:3000/) or [Act 2](http://localhost:3000/act-2/).
 
 ## Pull requests
 
-Keep campaign additions scoped to one act per pull request. Add stops to the act’s data file and keep existing stop and task IDs stable so old links and saved progress still work. Link the sources you used for the route and rewards.
+Keep campaign additions scoped to one act per pull request. Add stops to the act’s data file and keep existing stop and task IDs stable so old links and saved progress still work. Use PoE2DB’s act, area, quest and patch pages to check routes and rewards. Verify the order and directions during a campaign run. [Act 1 reference](https://poe2db.tw/us/Act_1) · [Act 2 reference](https://poe2db.tw/us/Act_2)
 
 Run the same checks as GitHub Actions before submitting a PR.
 
