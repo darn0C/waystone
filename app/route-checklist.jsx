@@ -65,8 +65,13 @@ function Tasks({ tasks, completed, toggle }) {
   );
 }
 
+function isUpgradeDetour(stop) {
+  return !stop.route && Boolean(stop.upgrades?.length);
+}
+
 function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
-  const { id, name, visit, area, route, bonuses, finds, permanentUpgrade } = stop;
+  const { id, name, visit, area, route, upgrades, bonuses, finds } = stop;
+  const permanentUpgrade = isUpgradeDetour(stop);
 
   return (
     <li
@@ -90,6 +95,13 @@ function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
         </header>
 
         {route && <Tasks tasks={route} {...taskProps} />}
+
+        {upgrades?.length > 0 && (
+          <div className="bonuses upgrades">
+            {!permanentUpgrade && <h4>{upgrades.length === 1 ? 'Permanent upgrade' : 'Permanent upgrades'}</h4>}
+            <Tasks tasks={upgrades} {...taskProps} />
+          </div>
+        )}
 
         {bonuses && (
           <div className="bonuses">
@@ -116,7 +128,7 @@ function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
 export default function RouteChecklist({ stops }) {
   const [savedProgress, setSavedProgress] = useState(null);
   const [openFinds, setOpenFinds] = useState(() => new Set(
-    stops.filter((stop) => stop.finds && !stop.route && !stop.bonuses).map((stop) => stop.id),
+    stops.filter((stop) => stop.finds && !stop.route && !stop.upgrades && !stop.bonuses).map((stop) => stop.id),
   ));
   const completed = savedProgress ?? emptyProgress;
   const resumeOnReload = useRef(false);
@@ -131,9 +143,9 @@ export default function RouteChecklist({ stops }) {
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
 
-  const tasks = stops.flatMap(({ id: stopId, returnToStopId, route = [], bonuses = [], finds = [] }) => [
+  const tasks = stops.flatMap(({ id: stopId, returnToStopId, route = [], upgrades = [], bonuses = [], finds = [] }) => [
     ...route.map(({ id }) => ({ id, stopId, returnToStopId, visible: true, required: true })),
-    ...bonuses.map(({ id }) => ({ id, stopId, returnToStopId, visible: true })),
+    ...[...upgrades, ...bonuses].map(({ id }) => ({ id, stopId, returnToStopId, visible: true })),
     ...finds.map(({ id }) => ({ id, stopId, returnToStopId, visible: openFinds.has(stopId) })),
   ]);
 
@@ -225,11 +237,11 @@ export default function RouteChecklist({ stops }) {
                     href={'#' + stop.id}
                     aria-current={stop.id === activeStop ? 'step' : undefined}
                     className={!stop.route ? 'optional-link' : undefined}
-                    data-permanent-upgrade={stop.permanentUpgrade || undefined}
-                    aria-label={stop.permanentUpgrade ? stop.name + ' (permanent upgrade)' : undefined}
+                    data-permanent-upgrade={isUpgradeDetour(stop) || undefined}
+                    aria-label={isUpgradeDetour(stop) ? stop.name + ' (permanent upgrade)' : undefined}
                   >
                     <span className="zone-icon" aria-hidden="true">
-                      {stop.permanentUpgrade ? '◆' : finishedStops.has(stop.id) ? '✓' : stop.route ? '·' : '◇'}
+                      {isUpgradeDetour(stop) ? '◆' : finishedStops.has(stop.id) ? '✓' : stop.route ? '·' : '◇'}
                     </span>
                     <span>{stop.visit ?? stop.name}</span>
                   </a>

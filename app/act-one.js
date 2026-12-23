@@ -24,7 +24,7 @@ export const actOne = [
     route: [
       { id: 'grelwood-exit', text: 'Grab the waypoint and find the exit to the Grelwood.' },
     ],
-    bonuses: [
+    upgrades: [
       { id: 'beira', text: 'Defeat Beira of the Rotten Pack and use the Head of the Winter Wolf.', reward: '+10% Cold Resistance' },
     ],
     finds: [
@@ -134,7 +134,7 @@ export const actOne = [
       { id: 'revive-hooded-one', text: 'Take the waypoint to Clearfell Encampment and give Una the ring to revive the Hooded One.' },
       { id: 'farmlands-exit', text: 'Return to the Hunting Grounds and locate the exit to Ogham Farmlands.' },
     ],
-    bonuses: [
+    upgrades: [
       { id: 'crowbell', text: 'Follow the Crowbell through its arenas. Defeat it and use the Book of Specialisation.', reward: '+2 Weapon Set Passives' },
     ],
     finds: [
@@ -143,11 +143,10 @@ export const actOne = [
   },
   {
     id: 'freythorn',
-    permanentUpgrade: true,
     returnToStopId: 'hunting-grounds',
     name: 'Freythorn',
     area: 'Level 11 · From Hunting Grounds',
-    bonuses: [
+    upgrades: [
       { id: 'king-in-the-mists', text: 'Clear the three small Ritual Altars, then use the large altar. Defeat the King in the Mists and use the Gembloom Skull.', reward: '+30 Spirit' },
     ],
     finds: [
@@ -161,7 +160,7 @@ export const actOne = [
     route: [
       { id: 'village-exit', text: 'Cross the fields and enter Ogham Village.' },
     ],
-    bonuses: [
+    upgrades: [
       { id: 'unas-lute', text: 'Find Una’s Lute Box inside her house. Return the lute to Una in Clearfell Encampment and use the book she gives you.', reward: '+2 Weapon Set Passives' },
     ],
   },
@@ -198,7 +197,7 @@ export const actOne = [
     route: [
       { id: 'geonor', text: 'Reach the final floor and defeat Count Geonor.' },
     ],
-    bonuses: [
+    upgrades: [
       { id: 'candlemass', text: 'On the first floor, interact with the Psalm of Madness. Defeat Candlemass and use his essence.', reward: '+20 Maximum Life' },
     ],
   },

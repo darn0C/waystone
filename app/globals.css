@@ -300,6 +300,14 @@ progress {
   font-weight: 650;
 }
 
+.upgrades h4 { color: var(--green); }
+
+.upgrades .reward {
+  border-color: #64734e;
+  background: #2a3522;
+  color: var(--green);
+}
+
 .finds summary {
   width: fit-content;
   padding: 7px 5px;
