@@ -6,7 +6,7 @@ Waystone is a second-monitor campaign tracker for Path of Exile. Open it beside 
 
 - **Follow the campaign zone by zone.** The main route tracks quests, bosses, town visits, and exits. Permanent upgrades get a separate callout, and optional finds can be expanded when you want them.
 - **Check a step and keep playing.** “Next up” and auto-scroll follow the same target. The checklist pays attention to unfinished steps in the current zone, permanent upgrades, and expanded finds. You can join a run midway and check off the steps you actually do.
-- **Pick up where you left off.** Each act saves its own checklist progress in your browser. Refreshing resumes from your saved steps. The act arrows stay available during the run, and the next arrow lights up when the main route is complete.
+- **Pick up where you left off.** Each act saves its own checklist progress in your browser. Refreshing resumes from your saved steps. Use the Zone index to switch acts or jump to a zone in the current act. The next-act link sits below the route and gets a gold border when the main route is complete.
 - **Choose your route through Vastiri.** Act 2 suggests an order for the caravan branches and points back to any unfinished branch before the Horn. It ends at Jamanra on the Dreadnought.
 
 PoE 2 coverage spans **Act 1 · Ogham** and **Act 2 · Vastiri**.
