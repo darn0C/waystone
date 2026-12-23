@@ -78,7 +78,6 @@ function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
       id={id}
       className="stop"
       data-current={current || undefined}
-      data-permanent-upgrade={permanentUpgrade || undefined}
     >
       <section aria-labelledby={id + '-title'}>
         <header className="stop-header">
@@ -87,8 +86,8 @@ function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
             <p>{area}</p>
           </div>
           <div className="stop-statuses">
-            {permanentUpgrade && <span className="stop-status permanent">Permanent upgrade</span>}
             {current && <span className="stop-status">Next up</span>}
+            {permanentUpgrade && <span className="stop-status permanent">Permanent upgrade</span>}
             {finished && !current && <span className="stop-status finished">Complete</span>}
             {!route && !current && !permanentUpgrade && <span className="stop-status optional">Optional zone</span>}
           </div>
