@@ -143,6 +143,7 @@ export const actOne = [
   },
   {
     id: 'freythorn',
+    permanentUpgrade: true,
     returnToStopId: 'hunting-grounds',
     name: 'Freythorn',
     area: 'Level 11 · From Hunting Grounds',

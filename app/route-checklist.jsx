@@ -66,19 +66,27 @@ function Tasks({ tasks, completed, toggle }) {
 }
 
 function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
-  const { id, name, visit, area, route, bonuses, finds } = stop;
+  const { id, name, visit, area, route, bonuses, finds, permanentUpgrade } = stop;
 
   return (
-    <li id={id} className="stop" data-current={current || undefined}>
+    <li
+      id={id}
+      className="stop"
+      data-current={current || undefined}
+      data-permanent-upgrade={permanentUpgrade || undefined}
+    >
       <section aria-labelledby={id + '-title'}>
         <header className="stop-header">
           <div>
             <h3 id={id + '-title'}>{name}{visit && <span> · {visit}</span>}</h3>
             <p>{area}</p>
           </div>
-          {current && <span className="stop-status">Next up</span>}
-          {finished && !current && <span className="stop-status finished">Complete</span>}
-          {!route && !current && <span className="stop-status optional">Optional zone</span>}
+          <div className="stop-statuses">
+            {permanentUpgrade && <span className="stop-status permanent">Permanent upgrade</span>}
+            {current && <span className="stop-status">Next up</span>}
+            {finished && !current && <span className="stop-status finished">Complete</span>}
+            {!route && !current && !permanentUpgrade && <span className="stop-status optional">Optional zone</span>}
+          </div>
         </header>
 
         {route && <Tasks tasks={route} {...taskProps} />}
@@ -217,9 +225,11 @@ export default function RouteChecklist({ stops }) {
                     href={'#' + stop.id}
                     aria-current={stop.id === activeStop ? 'step' : undefined}
                     className={!stop.route ? 'optional-link' : undefined}
+                    data-permanent-upgrade={stop.permanentUpgrade || undefined}
+                    aria-label={stop.permanentUpgrade ? stop.name + ' (permanent upgrade)' : undefined}
                   >
                     <span className="zone-icon" aria-hidden="true">
-                      {finishedStops.has(stop.id) ? '✓' : stop.route ? '·' : '◇'}
+                      {stop.permanentUpgrade ? '◆' : finishedStops.has(stop.id) ? '✓' : stop.route ? '·' : '◇'}
                     </span>
                     <span>{stop.visit ?? stop.name}</span>
                   </a>

@@ -138,6 +138,10 @@ progress {
 
 .sidebar .optional-link { padding-inline-start: 22px; }
 .zone-icon { color: var(--green); }
+
+.sidebar a[data-permanent-upgrade]:not([aria-current]) {
+  color: var(--green);
+}
 .zone-jump { display: none; }
 
 .hero {
@@ -193,6 +197,11 @@ progress {
   padding: 12px 16px 10px;
 }
 
+.stop[data-permanent-upgrade] {
+  border-color: #64734e;
+  background: #20251b;
+}
+
 .stop[data-current] {
   border-color: #8b6e44;
   box-shadow: inset 3px 0 var(--gold);
@@ -218,6 +227,21 @@ progress {
   font-size: .77rem;
   color: var(--gold);
   white-space: nowrap;
+}
+
+.stop-statuses {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  text-align: end;
+}
+
+.stop-status.permanent {
+  padding: 2px 6px;
+  border: 1px solid #64734e;
+  border-radius: 4px;
+  background: #2a3522;
+  color: var(--green);
 }
 
 .stop-status.finished { color: var(--green); }
