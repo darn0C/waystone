@@ -17,7 +17,7 @@ export const actTwo = [
     name: 'The Ardura Caravan',
     area: 'Town',
     route: [
-      { id: 'caravan-map', text: 'Speak to the Hooded One and Sekhema Asala. Use the Desert Map to travel to Mawdun Quarry.' },
+      { id: 'caravan-map', text: 'Speak to the Hooded One and Sekhema Asala. Use the Desert Map on the Ardura Caravan to travel to Mawdun Quarry.' },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const actTwo = [
     area: 'Level 18',
     route: [
       { id: 'rudja', text: 'Take the lift down and defeat Rudja, the Dread Engineer, in the Munitions Bunker.' },
-      { id: 'rescue-risu', text: 'Free and speak to Risu. Return to the lead cart, speak to Risu and Asala, then take the Desert Map to the Halani Gates.' },
+      { id: 'rescue-risu', text: 'Free and speak to Risu. Return to the caravan’s lead cart and speak to Risu and Asala. Use the Desert Map to travel to the Halani Gates.' },
     ],
     finds: [
       { id: 'essence-of-insulation', text: 'Free the imprisoned monster for an Essence of Insulation if you pass it.' },
@@ -49,7 +49,7 @@ export const actTwo = [
     visit: 'Closed Gates',
     area: 'First visit · From the Desert Map',
     route: [
-      { id: 'closed-gates-report', text: 'Approach Asala at the closed gates. Return to the caravan and speak to Risu, then Asala, to unlock Traitor’s Passage on the Desert Map.' },
+      { id: 'closed-gates-report', text: 'Approach Asala at the closed gates. Return to the caravan and speak to Risu, then Asala. Use the Desert Map to travel to Traitor’s Passage.' },
     ],
   },
   {
@@ -94,7 +94,7 @@ export const actTwo = [
     area: 'Desert Map · Level scales with branch progress',
     routeGroup: 'horn-parts',
     route: [
-      { id: 'lost-city-exit', text: 'Travel to Keth from the Desert Map and find the entrance to the Lost City. The Horn branches can be done in any order. Save the Valley of the Titans for last if you want to bring both relics.' },
+      { id: 'lost-city-exit', text: 'Use the Desert Map on the Ardura Caravan to travel to Keth. From Keth, find the entrance to the Lost City on foot. You can do the Horn branches in any order. Save the Valley of the Titans for last if you want to bring both relics.' },
     ],
     upgrades: [
       { id: 'kabala', text: 'Defeat Kabala, Constrictor Queen, in the Venom Pit and use the Book of Specialisation.', reward: '+2 Weapon Set Passives' },
@@ -112,7 +112,7 @@ export const actTwo = [
     area: 'Keth branch',
     routeGroup: 'horn-parts',
     route: [
-      { id: 'buried-shrines-exit', text: 'Grab the waypoint and find the entrance to Buried Shrines.' },
+      { id: 'buried-shrines-exit', text: 'Grab the Lost City waypoint, then continue on foot to Buried Shrines.' },
     ],
     finds: [
       { id: 'golden-tomb', text: 'Open the Golden Tomb guarded by scarabs.', reward: 'Uncut Spirit Gem' },
@@ -125,7 +125,7 @@ export const actTwo = [
     area: 'Keth branch',
     routeGroup: 'horn-parts',
     route: [
-      { id: 'heart-of-keth-exit', text: 'Cross the shrines and enter the Heart of Keth.' },
+      { id: 'heart-of-keth-exit', text: 'Cross Buried Shrines on foot to reach the entrance to the Heart of Keth.' },
     ],
     finds: [
       { id: 'elemental-offering', text: 'Take one offering from the Elemental Shrine. Pick fire for a Ruby Ring if you need fire resistance for Azarian.' },
@@ -139,7 +139,7 @@ export const actTwo = [
     routeGroup: 'horn-parts',
     route: [
       { id: 'azarian', text: 'Defeat Azarian, the Forsaken Son.' },
-      { id: 'essence-of-water', text: 'Use the Everburning Cinders on the Water Goddess. Collect the Essence of Water and bring it to Zarka.' },
+      { id: 'essence-of-water', text: 'Use the Everburning Cinders on the Water Goddess. Collect the Essence of Water and bring it to Zarka on the Ardura Caravan.' },
     ],
   },
   {
@@ -148,7 +148,7 @@ export const actTwo = [
     area: 'Desert Map · Level scales with branch progress',
     routeGroup: 'horn-parts',
     route: [
-      { id: 'bone-pits-exit', text: 'Travel to the Badlands and find the entrance to the Bone Pits.' },
+      { id: 'bone-pits-exit', text: 'Use the Desert Map on the Ardura Caravan to travel to Mastodon Badlands. From there, find the entrance to the Bone Pits.' },
     ],
     bonuses: [
       { id: 'sun-clan-relic', text: 'Kill hyenas here or in the Bone Pits for the Sun Clan Relic. Keep it for Ancient Vows in the Valley of the Titans.', reward: 'Ancient Vows relic' },
@@ -184,7 +184,7 @@ export const actTwo = [
     area: 'Mastodon branch',
     routeGroup: 'horn-parts',
     route: [
-      { id: 'mastodon-tusks', text: 'Defeat Iktab and Ekbab in the Blackrib Pit. Collect the Mastodon Tusks and take them to Zarka.' },
+      { id: 'mastodon-tusks', text: 'Defeat Iktab and Ekbab in the Blackrib Pit. Collect the Mastodon Tusks and take them to Zarka on the Ardura Caravan.' },
     ],
   },
   {
@@ -193,7 +193,7 @@ export const actTwo = [
     area: 'Desert Map · Level scales with branch progress',
     routeGroup: 'horn-parts',
     route: [
-      { id: 'ancient-seals', text: 'Activate all three Ancient Seals. Return to the Clasped Entry and go into the Titan Grotto.' },
+      { id: 'ancient-seals', text: 'Use the Desert Map on the Ardura Caravan to travel to the Valley of the Titans. Activate all three Ancient Seals, then return to the Clasped Entry and enter the Titan Grotto.' },
     ],
     upgrades: [
       { id: 'ancient-vows', text: 'Place the Kabala and Sun Clan Relics in the Medallion by the waypoint. Choose 30% increased Charm Charges gained or 30% increased Charm Effect Duration. You can swap the choice here later.', reward: '+1 Charm Slot and Charm bonus' },
@@ -208,7 +208,7 @@ export const actTwo = [
     area: 'Valley of the Titans branch',
     routeGroup: 'horn-parts',
     route: [
-      { id: 'zalmarath', text: 'Defeat Zalmarath, the Colossus. Collect the Flame Ruby and deliver it to Zarka.' },
+      { id: 'zalmarath', text: 'Defeat Zalmarath, the Colossus. Collect the Flame Ruby and deliver it to Zarka on the Ardura Caravan.' },
     ],
     finds: [
       { id: 'titans-sword', text: 'Interact with the Titan’s Sword near a checkpoint for a Lesser Rune.' },
@@ -220,7 +220,7 @@ export const actTwo = [
     visit: 'Horn of the Vastiri',
     area: 'Town · After all three branches',
     route: [
-      { id: 'sound-the-horn', text: 'Collect the Horn of the Vastiri. Select the Halani Gates on the Desert Map and sound the horn at the front of the caravan. Speak to Asala, then travel to Deshar.' },
+      { id: 'sound-the-horn', text: 'Collect the Horn of the Vastiri. Use the Desert Map to return to the Halani Gates and sound the horn at the front of the caravan. Speak to Asala, then use the Desert Map again to travel to Deshar.' },
     ],
   },
   {
@@ -254,7 +254,7 @@ export const actTwo = [
     name: 'The Spires of Deshar',
     area: 'Level 30',
     route: [
-      { id: 'tor-gul', text: 'Defeat Tor Gul, the Defiler. Return to Asala and use the Desert Map to board the Dreadnought.' },
+      { id: 'tor-gul', text: 'Defeat Tor Gul, the Defiler. Return to the Ardura Caravan and speak to Asala. Use the Desert Map to travel to the Dreadnought.' },
     ],
     upgrades: [
       { id: 'sisters-of-garukhan', text: 'Activate the Sisters of Garukhan shrine. The statues coming to life confirm the interaction.', reward: '+10% Lightning Resistance' },
