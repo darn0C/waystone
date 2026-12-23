@@ -97,7 +97,7 @@ export const actTwo = [
       { id: 'lost-city-exit', text: 'Travel to Keth from the Desert Map and find the entrance to the Lost City. The Horn branches can be done in any order. Save the Valley of the Titans for last if you want to bring both relics.' },
     ],
     upgrades: [
-      { id: 'kabala', text: 'Defeat Kabala, Constrictor Queen, in her underground arena and use the Book of Specialisation.', reward: '+2 Weapon Set Passives' },
+      { id: 'kabala', text: 'Defeat Kabala, Constrictor Queen, in the Venom Pit and use the Book of Specialisation.', reward: '+2 Weapon Set Passives' },
     ],
     bonuses: [
       { id: 'kabala-clan-relic', text: 'Kill snakes and other monsters until the Kabala Clan Relic drops. It can also drop deeper in this branch. Keep it for Ancient Vows in the Valley of the Titans.', reward: 'Ancient Vows relic' },
