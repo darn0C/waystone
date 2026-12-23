@@ -1,1 +1,3 @@
-export default { output: 'export' };
+const nextConfig = { output: 'export' };
+
+export default nextConfig;

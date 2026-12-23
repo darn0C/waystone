@@ -1,8 +1,11 @@
+import { actOne } from './act-one';
+import RouteChecklist from './route-checklist';
+
+export const metadata = {
+  title: 'PoE 2 Act 1 · Waystone',
+  description: 'A zone-by-zone Path of Exile 2 Act 1 checklist with optional rewards and detours.',
+};
+
 export default function Home() {
-  return (
-    <main>
-      <h1>Waystone</h1>
-      <p>A campaign tracker for Path of Exile and Path of Exile 2.</p>
-    </main>
-  );
+  return <RouteChecklist stops={actOne} />;
 }
