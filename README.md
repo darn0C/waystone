@@ -18,7 +18,6 @@ Route and reward references come from PoE2DB. [Act 1](https://poe2db.tw/us/Act_1
 - [x] Build the PoE 2 Act 1 route through Ogham.
 - [x] Build the PoE 2 Act 2 route through Vastiri.
 - [x] Build the PoE 2 Act 3 route through the Vaal Jungle.
-- [ ] Verify Act 3 in a 1.0 playthrough.
 - [ ] Build the PoE 2 Act 4 route.
 - [ ] Build the PoE 2 Act 5 route.
 - [ ] Build the PoE 2 Act 6 route.
