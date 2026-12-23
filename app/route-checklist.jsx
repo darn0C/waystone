@@ -118,7 +118,7 @@ function ZoneIndex({ act, stops, activeStop, finishedStops }) {
               <li key={number} data-expanded={current || undefined}>
                 <Link className="act-index-link" href={current ? '#top' : href} aria-current={current ? 'page' : undefined}>
                   <span>Act {number} <span className="act-index-name">· {name}</span></span>
-                  <span aria-hidden="true">{current ? '⌄' : '›'}</span>
+                  <span className="act-index-chevron" aria-hidden="true" />
                 </Link>
                 {current && (
                   <ol className="zone-list" aria-label={'Act ' + number + ' zones'}>

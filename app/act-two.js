@@ -59,8 +59,8 @@ export const actTwo = [
     route: [
       { id: 'halani-gates-exit', text: 'Pass through the caves to reach the Halani Gates.' },
     ],
-    bonuses: [
-      { id: 'balbala-barya', text: 'Open the sealed side chamber and defeat Balbala. Take her Barya and speak to Zarka to unlock the trial on the Desert Map.', reward: 'First Ascendancy trial key' },
+    upgrades: [
+      { id: 'balbala-barya', text: 'Open the sealed side chamber and defeat Balbala. Take her Barya and speak to Zarka to unlock the trial on the Desert Map.', reward: 'Ascendancy Trial Unlock' },
     ],
     finds: [
       { id: 'bell-chest', text: 'Look for the Bell Chest for an Uncut Skill Gem.' },

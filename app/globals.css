@@ -183,6 +183,26 @@ progress {
   font-weight: 400;
 }
 
+.act-index-chevron {
+  display: grid;
+  place-items: center;
+  flex: 0 0 16px;
+  height: 16px;
+}
+
+.act-index-chevron::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateX(-1px) rotate(-45deg);
+}
+
+.act-index-link[aria-current="page"] .act-index-chevron::before {
+  transform: translateY(-1px) rotate(45deg);
+}
+
 .zone-list {
   margin: 5px 0 8px 18px;
   padding-inline-end: 12px;
@@ -206,10 +226,7 @@ progress {
   border: 1px solid #534734;
   border-radius: 12px;
   overflow: hidden;
-  background:
-    linear-gradient(90deg, #151510 5%, #151510c9 40%, #15151018 100%),
-    linear-gradient(0deg, #1414109c, transparent 56%),
-    #27261d url("/ogham.webp") center 55% / cover;
+  background: linear-gradient(115deg, #171a13 12%, #2f3424 70%, #22271d);
 }
 
 .hero[data-act="2"] {
