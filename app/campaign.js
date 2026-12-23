@@ -1,7 +1,7 @@
 export const ogham = {
   number: 1,
   name: 'Ogham',
-  summary: 'The Riverbank to Ogham Manor',
+  summary: 'The Riverbank to the Vastiri Outskirts',
   href: '/',
 };
 
