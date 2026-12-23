@@ -28,14 +28,21 @@ function returnToStart() {
 function nextVisibleTask(tasks, completed) {
   const lastChecked = [...completed].at(-1);
   const position = tasks.findIndex((task) => task.id === lastChecked);
-  const currentStop = tasks[position]?.stopId;
+  const currentTask = tasks[position];
   const earlierRequired = tasks.find((task, index) =>
-    index < position && task.stopId === currentStop && task.required && !completed.has(task.id),
+    index < position && task.stopId === currentTask?.stopId && task.required && !completed.has(task.id),
   );
+  if (earlierRequired) return earlierRequired;
 
-  return earlierRequired ?? tasks.slice(position + 1).find(
-    (task) => task.visible && !completed.has(task.id),
-  );
+  const next = tasks.slice(position + 1).find((task) => task.visible && !completed.has(task.id));
+  if (currentTask?.returnToStopId && next?.stopId !== currentTask.stopId) {
+    const returnStep = tasks.find((task) =>
+      task.stopId === currentTask.returnToStopId && task.required && !completed.has(task.id),
+    );
+    if (returnStep) return returnStep;
+  }
+
+  return next;
 }
 
 function Tasks({ tasks, completed, toggle }) {
@@ -116,10 +123,10 @@ export default function RouteChecklist({ stops }) {
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
 
-  const tasks = stops.flatMap(({ id: stopId, route = [], bonuses = [], finds = [] }) => [
-    ...route.map(({ id }) => ({ id, stopId, visible: true, required: true })),
-    ...bonuses.map(({ id }) => ({ id, stopId, visible: true })),
-    ...finds.map(({ id }) => ({ id, stopId, visible: openFinds.has(stopId) })),
+  const tasks = stops.flatMap(({ id: stopId, returnToStopId, route = [], bonuses = [], finds = [] }) => [
+    ...route.map(({ id }) => ({ id, stopId, returnToStopId, visible: true, required: true })),
+    ...bonuses.map(({ id }) => ({ id, stopId, returnToStopId, visible: true })),
+    ...finds.map(({ id }) => ({ id, stopId, returnToStopId, visible: openFinds.has(stopId) })),
   ]);
 
   const upcomingTask = nextVisibleTask(tasks, completed);

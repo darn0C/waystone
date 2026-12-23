@@ -33,6 +33,7 @@ export const actOne = [
   },
   {
     id: 'mud-burrow',
+    returnToStopId: 'clearfell',
     name: 'Mud Burrow',
     area: 'Level 3 · From Clearfell',
     finds: [
@@ -142,6 +143,7 @@ export const actOne = [
   },
   {
     id: 'freythorn',
+    returnToStopId: 'hunting-grounds',
     name: 'Freythorn',
     area: 'Level 11 · From Hunting Grounds',
     bonuses: [
