@@ -201,13 +201,4 @@ export const actOne = [
       { id: 'candlemass', text: 'On the first floor, interact with the Psalm of Madness. Defeat Candlemass and use his essence.', reward: '+20 Maximum Life' },
     ],
   },
-  {
-    id: 'act-one-finale',
-    name: 'Clearfell Encampment',
-    visit: 'Act 2 handoff',
-    area: 'Return to town',
-    route: [
-      { id: 'vastiri', text: 'Speak to the Hooded One and choose to follow the Beast’s trail into the Vastiri Outskirts.' },
-    ],
-  },
 ];

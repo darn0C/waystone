@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { checklistTasks, nextVisibleTask, parseSavedProgress } from './checklist';
 
 const storageKey = 'waystone:poe2:act-1:progress:v1';
 const emptyProgress = new Set();
 
-function readProgress() {
+function readProgress(stops) {
   try {
-    const ids = JSON.parse(window.localStorage.getItem(storageKey));
-    if (Array.isArray(ids)) return new Set(ids.filter((id) => typeof id === 'string'));
+    return parseSavedProgress(window.localStorage.getItem(storageKey), checklistTasks(stops));
   } catch {
-    // Malformed data and blocked storage both start with an empty checklist.
+    // The browser may block access to storage.
   }
   return null;
 }
@@ -23,26 +23,6 @@ function clearZoneJump() {
 function returnToStart() {
   clearZoneJump();
   window.scrollTo({ top: 0, behavior: 'instant' });
-}
-
-function nextVisibleTask(tasks, completed) {
-  const lastChecked = [...completed].at(-1);
-  const position = tasks.findIndex((task) => task.id === lastChecked);
-  const currentTask = tasks[position];
-  const earlierRequired = tasks.find((task, index) =>
-    index < position && task.stopId === currentTask?.stopId && task.required && !completed.has(task.id),
-  );
-  if (earlierRequired) return earlierRequired;
-
-  const next = tasks.slice(position + 1).find((task) => task.visible && !completed.has(task.id));
-  if (currentTask?.returnToStopId && next?.stopId !== currentTask.stopId) {
-    const returnStep = tasks.find((task) =>
-      task.stopId === currentTask.returnToStopId && task.required && !completed.has(task.id),
-    );
-    if (returnStep) return returnStep;
-  }
-
-  return next;
 }
 
 function Tasks({ tasks, completed, toggle }) {
@@ -133,21 +113,17 @@ export default function RouteChecklist({ stops }) {
   const resumeOnReload = useRef(false);
 
   useEffect(() => {
-    const stored = readProgress();
+    const stored = readProgress(stops);
     const navigation = window.performance.getEntriesByType('navigation')[0];
     resumeOnReload.current = stored !== null && navigation?.type === 'reload';
     if (resumeOnReload.current) window.history.scrollRestoration = 'manual';
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Read browser-only storage after hydration.
     setSavedProgress((previous) => previous ?? stored ?? emptyProgress);
-  }, []);
+  }, [stops]);
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
 
-  const tasks = stops.flatMap(({ id: stopId, returnToStopId, route = [], upgrades = [], bonuses = [], finds = [] }) => [
-    ...route.map(({ id }) => ({ id, stopId, returnToStopId, visible: true, required: true })),
-    ...[...upgrades, ...bonuses].map(({ id }) => ({ id, stopId, returnToStopId, visible: true })),
-    ...finds.map(({ id }) => ({ id, stopId, returnToStopId, visible: openFinds.has(stopId) })),
-  ]);
-
+  const tasks = checklistTasks(stops, openFinds);
   const upcomingTask = nextVisibleTask(tasks, completed);
   const upcomingId = upcomingTask?.id;
 
@@ -178,7 +154,7 @@ export default function RouteChecklist({ stops }) {
   }
 
   function toggle(id) {
-    const next = new Set(savedProgress ?? readProgress() ?? emptyProgress);
+    const next = new Set(savedProgress ?? readProgress(stops) ?? emptyProgress);
     const checking = !next.has(id);
     if (checking) next.add(id);
     else next.delete(id);
@@ -255,7 +231,7 @@ export default function RouteChecklist({ stops }) {
             <div className="hero-content">
               <p className="eyebrow">Path of Exile 2 · Campaign 1.0</p>
               <h1 id="act-title">Act 1 <span>Ogham</span></h1>
-              <p>The Riverbank to the Vastiri Outskirts</p>
+              <p>The Riverbank to Ogham Manor</p>
             </div>
           </section>
 

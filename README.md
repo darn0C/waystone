@@ -13,6 +13,18 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000).
 
+## Checks
+
+Run the same checks as GitHub Actions before opening a pull request.
+
+```sh
+npm run lint
+npm test
+npm run build
+```
+
+The tests cover checklist ordering, optional detours, and loading saved progress.
+
 ## Production build
 
 ```sh
