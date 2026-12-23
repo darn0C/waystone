@@ -15,7 +15,7 @@ test('starts in the Outskirts and ends the required route at Jamanra', () => {
   assert.equal(nextId(), 'rathbreaker');
   assert.equal(required.at(-1), 'jamanra-the-abomination');
   assert.equal(nextId(...required), undefined);
-  for (const id of ['first-ascendancy', 'kabala', 'ancient-vows', 'final-letter', 'sisters-of-garukhan']) {
+  for (const id of ['travel-to-sekhemas', 'first-ascendancy', 'kabala', 'ancient-vows', 'final-letter', 'sisters-of-garukhan']) {
     assert.equal(tasks.find((task) => task.id === id)?.visible, true);
     assert.equal(required.includes(id), false);
   }
@@ -24,6 +24,11 @@ test('starts in the Outskirts and ends the required route at Jamanra', () => {
 test('visits the closed gates after rescuing Risu and before entering Traitor’s Passage', () => {
   assert.equal(nextId('rudja', 'rescue-risu'), 'closed-gates-report');
   assert.equal(nextId('rudja', 'rescue-risu', 'closed-gates-report'), 'halani-gates-exit');
+});
+
+test('goes to the Trial of the Sekhemas before attempting the first Ascendancy', () => {
+  assert.equal(nextId('open-halani-gates', 'risen-king'), 'travel-to-sekhemas');
+  assert.equal(nextId('open-halani-gates', 'risen-king', 'travel-to-sekhemas'), 'first-ascendancy');
 });
 
 test('returns to unfinished Horn branches when the Valley is done first', () => {

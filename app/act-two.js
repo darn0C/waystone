@@ -78,9 +78,10 @@ export const actTwo = [
   {
     id: 'trial-of-the-sekhemas',
     name: 'Trial of the Sekhemas',
-    area: 'Level 22 · From the Desert Map',
+    area: 'Level 22',
     returnToStopId: 'halani-gates',
     upgrades: [
+      { id: 'travel-to-sekhemas', text: 'On the Ardura Caravan, use the Desert Map to travel to the Trial of the Sekhemas.' },
       { id: 'first-ascendancy', text: 'Use Balbala’s Barya at the Relic Altar. Defeat Rattlecage, the Earthbreaker, and use the Altar of Ascendancy to choose your class and claim your first points. You can return when your build is ready.', reward: '+2 Ascendancy Points' },
     ],
     finds: [
