@@ -70,7 +70,7 @@ function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
             {current && <span className="stop-status">Next up</span>}
             {permanentUpgrade && <span className="stop-status permanent">Permanent upgrade</span>}
             {finished && !current && <span className="stop-status finished">Complete</span>}
-            {!route && !current && !permanentUpgrade && <span className="stop-status optional">Optional zone</span>}
+            {!route && !permanentUpgrade && <span className="stop-status optional">Optional zone</span>}
           </div>
         </header>
 
@@ -154,9 +154,7 @@ export default function RouteChecklist({ act, stops }) {
   const nextAct = campaignActs.find(({ number }) => number === act.number + 1);
   const storageKey = 'waystone:poe2:act-' + act.number + ':progress:v1';
   const [savedProgress, setSavedProgress] = useState(null);
-  const [openFinds, setOpenFinds] = useState(() => new Set(
-    stops.filter((stop) => stop.finds && !stop.route && !stop.upgrades && !stop.bonuses).map((stop) => stop.id),
-  ));
+  const [openFinds, setOpenFinds] = useState(() => new Set());
   const completed = savedProgress ?? emptyProgress;
   const resumeOnReload = useRef(false);
 
@@ -243,7 +241,7 @@ export default function RouteChecklist({ act, stops }) {
     <>
       <header className="site-header">
         <div className="shell header-content">
-          <a href="#top" className="brand"><span className="brand-mark" aria-hidden="true" />Waystone</a>
+          <Link href="/" className="brand"><span className="brand-mark" aria-hidden="true" />Waystone</Link>
           <div className="progress-group">
             <span role="status">{routeFinished ? actLabel + ' complete' : routeCount + ' / ' + routeTasks.length + ' route steps'}</span>
             <progress aria-label={actLabel + ' main route progress'} value={routeCount} max={routeTasks.length} />

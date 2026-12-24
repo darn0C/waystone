@@ -3,7 +3,7 @@ import test from 'node:test';
 import { actOne } from '../app/act-one.js';
 import { checklistTasks, nextVisibleTask, parseSavedProgress } from '../app/checklist.js';
 
-const tasks = checklistTasks(actOne, new Set(['mud-burrow']));
+const tasks = checklistTasks(actOne);
 
 function nextId(ids, visibleTasks = tasks) {
   return nextVisibleTask(visibleTasks, new Set(ids))?.id;
@@ -33,7 +33,9 @@ test('allows a player to join the route mid-act and undo back to an earlier chec
 
 test('includes permanent upgrades and skips collapsed optional finds', () => {
   assert.equal(nextId(['grelwood-exit']), 'beira');
-  assert.equal(nextId(['grelwood-exit', 'beira']), 'devourer');
+  assert.equal(nextId(['grelwood-exit', 'beira']), 'find-tree');
+  const openMudBurrow = checklistTasks(actOne, new Set(['mud-burrow']));
+  assert.equal(nextId(['grelwood-exit', 'beira'], openMudBurrow), 'devourer');
   const expanded = checklistTasks(actOne, new Set(['clearfell', 'mud-burrow']));
   assert.equal(nextId(['grelwood-exit', 'beira'], expanded), 'clearfell-stash');
 });
