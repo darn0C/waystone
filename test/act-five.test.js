@@ -51,6 +51,17 @@ test('returns to unfinished story steps after a side area upgrade', () => {
   }
 });
 
+test('tracks the Blighted Crypt entrance as an optional Hallowed Tombs checkpoint', () => {
+  const completed = new Set(['gardens-of-cecilia-exit']);
+  const entrance = nextVisibleTask(tasks, completed);
+  assert.equal(entrance?.id, 'blighted-crypt-entrance');
+  assert.equal(entrance?.stopId, 'hallowed-tombs');
+  assert.ok(!entrance?.required);
+
+  completed.add(entrance.id);
+  assert.equal(nextVisibleTask(tasks, completed)?.id, 'gemcrust-skull');
+});
+
 test('only suggests the Blighted Crypt gem turn-in when its optional finds are open', () => {
   const completed = new Set(['gardens-of-cecilia-exit', 'gemcrust-skull']);
   const openCrypt = checklistTasks(actFive, new Set(['blighted-crypt']));

@@ -86,7 +86,10 @@ export const actFive = [
     name: 'The Hallowed Tombs',
     area: 'Level 56',
     route: [
-      { id: 'gardens-of-cecilia-exit', text: 'Activate the waypoint and find the exit to the Gardens of Cecilia. The Blighted Crypt is a side area off the tombs.' },
+      { id: 'gardens-of-cecilia-exit', text: 'Activate the waypoint and find the exit to the Gardens of Cecilia.' },
+    ],
+    detour: [
+      { id: 'blighted-crypt-entrance', text: 'Find the side entrance to the Blighted Crypt.' },
     ],
     finds: [
       { id: 'caelus', text: 'Look for Caelus, Blighted Knight, while exploring the tombs.' },
