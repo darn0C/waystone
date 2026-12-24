@@ -146,7 +146,7 @@ export const actFive = [
     name: 'The Undercroft',
     area: 'Level 58',
     route: [
-      { id: 'cradle-of-the-nine-exit', text: 'Activate the waypoint and find the exit to the Cradle of the Nine.' },
+      { id: 'cradle-of-the-nine-exit', text: 'Activate the waypoint and find the exit to the Cradle of the Nine. If you’re skipping the Den of Pleasure, go straight into the Cradle.' },
     ],
     finds: [
       { id: 'the-rat-eater', text: 'Find the Deranged Man in the Makeshift Prison and speak to him to start Rafe’s quest, The Rat Eater.' },
@@ -155,10 +155,13 @@ export const actFive = [
   {
     id: 'den-of-pleasure',
     name: 'Den of Pleasure',
-    area: 'Level 59 · From the Undercroft or Fallen Estates',
+    area: 'Level 59 · From Fallen Estates or The Undercroft',
     returnToStopId: 'the-undercroft',
+    detour: [
+      { id: 'den-of-pleasure-entrance', text: 'In the Undercroft, look near a checkpoint for a wooden panel with a red glow behind it, interact with the panel to open the hidden passage to the Den of Pleasure. If coming from Fallen Estates, read Valora’s Diary and look for the doorway with a red lantern.' },
+    ],
     upgrades: [
-      { id: 'pleasure-and-pain', text: 'Enter the Den of Pleasure. Defeat Armando, the Showman, in the Theater of Flesh and use his Book of Specialisation.', reward: '+2 Weapon Set Passives' },
+      { id: 'pleasure-and-pain', text: 'Defeat Armando, the Showman, in the Theater of Flesh and use his Book of Specialisation.', reward: '+2 Weapon Set Passives' },
     ],
   },
   {

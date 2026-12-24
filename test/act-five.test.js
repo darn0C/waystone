@@ -51,6 +51,19 @@ test('returns to unfinished story steps after a side area upgrade', () => {
   }
 });
 
+test('offers the Den after the Undercroft and allows continuing straight to the Cradle', () => {
+  const completed = new Set(['cradle-of-the-nine-exit']);
+  const entrance = nextVisibleTask(tasks, completed);
+  assert.equal(entrance?.id, 'den-of-pleasure-entrance');
+  assert.ok(!entrance?.required);
+
+  const enteredDen = new Set([...completed, 'den-of-pleasure-entrance']);
+  assert.equal(nextVisibleTask(tasks, enteredDen)?.id, 'pleasure-and-pain');
+
+  completed.add('choosing-ceremony');
+  assert.equal(nextVisibleTask(tasks, completed)?.id, 'paulius');
+});
+
 test('tracks the Blighted Crypt entrance as an optional Hallowed Tombs checkpoint', () => {
   const completed = new Set(['gardens-of-cecilia-exit']);
   const entrance = nextVisibleTask(tasks, completed);
