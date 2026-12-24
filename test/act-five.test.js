@@ -20,9 +20,27 @@ test('tracks the Oriath story separately from all four permanent upgrades', () =
   }
 });
 
+test('starts Dear Veronica in the plaza and enters the Pantheon after the arena', () => {
+  const completed = new Set(['plaza-of-patrons-waypoint']);
+  const setup = nextVisibleTask(tasks, completed);
+  assert.equal(setup?.id, 'dear-veronica-start');
+  assert.equal(setup?.stopId, 'plaza-of-patrons');
+  assert.equal(Boolean(setup?.required), false);
+
+  completed.add(setup.id);
+  const reward = nextVisibleTask(tasks, completed);
+  assert.equal(reward?.id, 'dear-veronica');
+  assert.equal(reward?.stopId, 'the-grand-arena');
+
+  completed.add(reward.id);
+  const entrance = nextVisibleTask(tasks, completed);
+  assert.equal(entrance?.id, 'eternal-pantheon-exit');
+  assert.equal(entrance?.stopId, 'eternal-pantheon');
+});
+
 test('returns to unfinished story steps after a side area upgrade', () => {
   const detours = [
-    ['dear-veronica', 'eternal-pantheon-exit', 'temple-of-innocence'],
+    ['dear-veronica', 'plaza-of-patrons-waypoint', 'eternal-pantheon-exit'],
     ['gemcrust-skull', 'gardens-of-cecilia-exit', 'fallen-estates-exit'],
     ['pleasure-and-pain', 'cradle-of-the-nine-exit', 'choosing-ceremony'],
   ];

@@ -50,7 +50,10 @@ export const actFive = [
     name: 'Plaza of Patrons',
     area: 'Level 55',
     route: [
-      { id: 'eternal-pantheon-exit', text: 'Find the entrance to the Eternal Pantheon. The Grand Arena branches off this plaza.' },
+      { id: 'plaza-of-patrons-waypoint', text: 'Activate the Plaza of Patrons waypoint.' },
+    ],
+    detour: [
+      { id: 'dear-veronica-start', text: 'For Dear Veronica, summon Cedrus here in the plaza and speak to him about Veronica, then enter the Grand Arena.' },
     ],
     finds: [
       { id: 'profane-colossus', text: 'Look for the Profane Colossus if you want to fight the plaza’s area boss.' },
@@ -61,9 +64,6 @@ export const actFive = [
     name: 'The Grand Arena',
     area: 'Level 56 · From Plaza of Patrons',
     returnToStopId: 'plaza-of-patrons',
-    detour: [
-      { id: 'dear-veronica-start', text: 'Summon Cedrus in the Plaza of Patrons and speak to him about Veronica, then enter the Grand Arena.' },
-    ],
     upgrades: [
       { id: 'dear-veronica', text: 'Defeat Thrax, Cyclops of Trarthus, and pick up Veronica. Take her back to Cedrus and Elwynian in the Hideaway and use the Book of Specialisation.', reward: '+2 Weapon Set Passives' },
     ],
@@ -73,6 +73,7 @@ export const actFive = [
     name: 'Eternal Pantheon',
     area: 'Level 56',
     route: [
+      { id: 'eternal-pantheon-exit', text: 'From the Plaza of Patrons, find the entrance to the Eternal Pantheon and go inside.' },
       { id: 'temple-of-innocence', text: 'Find the Temple of Innocence, then summon Cedrus and the Hooded One and follow them inside.' },
       { id: 'hallowed-tombs-exit', text: 'Speak to Innocence and enter the Hallowed Tombs.' },
     ],
