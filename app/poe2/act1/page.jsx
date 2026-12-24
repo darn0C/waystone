@@ -1,6 +1,6 @@
-import { ogham } from '../../campaign';
-import { actOne } from '../../act-one';
-import RouteChecklist from '../../route-checklist';
+import { ogham } from '../campaign';
+import { actOne } from './checklist-data';
+import RouteChecklist from '../route-checklist';
 
 export const metadata = {
   title: 'PoE 2 Act 1 · Waystone',

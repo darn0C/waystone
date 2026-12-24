@@ -1,6 +1,6 @@
-import { vastiri } from '../../campaign';
-import { actTwo } from '../../act-two';
-import RouteChecklist from '../../route-checklist';
+import { vastiri } from '../campaign';
+import { actTwo } from './checklist-data';
+import RouteChecklist from '../route-checklist';
 
 export const metadata = {
   title: 'PoE 2 Act 2 · Waystone',

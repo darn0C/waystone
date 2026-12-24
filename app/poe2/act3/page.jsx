@@ -1,6 +1,6 @@
-import { vaal } from '../../campaign';
-import { actThree } from '../../act-three';
-import RouteChecklist from '../../route-checklist';
+import { vaal } from '../campaign';
+import { actThree } from './checklist-data';
+import RouteChecklist from '../route-checklist';
 
 export const metadata = {
   title: 'PoE 2 Act 3 · Waystone',

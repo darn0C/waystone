@@ -47,11 +47,11 @@ function Tasks({ tasks, completed, toggle }) {
 }
 
 function isUpgradeDetour(stop) {
-  return !stop.route && Boolean(stop.upgrades?.length);
+  return !stop.route && !stop.detour?.length && Boolean(stop.upgrades?.length);
 }
 
 function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
-  const { id, name, visit, area, route, upgrades, bonuses, finds } = stop;
+  const { id, name, visit, area, route, detour, upgrades, bonuses, finds } = stop;
   const permanentUpgrade = isUpgradeDetour(stop);
 
   return (
@@ -75,6 +75,7 @@ function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
         </header>
 
         {route && <Tasks tasks={route} {...taskProps} />}
+        {detour && <Tasks tasks={detour} {...taskProps} />}
 
         {upgrades?.length > 0 && (
           <div className="bonuses upgrades">

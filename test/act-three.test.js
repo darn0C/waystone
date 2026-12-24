@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { actThree } from '../app/act-three.js';
-import { checklistTasks, nextVisibleTask } from '../app/checklist.js';
+import { actThree } from '../app/poe2/act3/checklist-data.js';
+import { checklistTasks, nextVisibleTask } from '../app/poe2/checklist.js';
 
 const tasks = checklistTasks(actThree);
 const required = tasks.filter((task) => task.required).map((task) => task.id);

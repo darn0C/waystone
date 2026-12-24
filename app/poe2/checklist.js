@@ -1,7 +1,7 @@
 export function checklistTasks(stops, openFinds = new Set()) {
-  return stops.flatMap(({ id: stopId, returnToStopId, routeGroup, route = [], upgrades = [], bonuses = [], finds = [] }) => [
+  return stops.flatMap(({ id: stopId, returnToStopId, routeGroup, route = [], detour = [], upgrades = [], bonuses = [], finds = [] }) => [
     ...route.map(({ id }) => ({ id, stopId, returnToStopId, routeGroup, visible: true, required: true })),
-    ...[...upgrades, ...bonuses].map(({ id }) => ({ id, stopId, returnToStopId, routeGroup, visible: true })),
+    ...[...detour, ...upgrades, ...bonuses].map(({ id }) => ({ id, stopId, returnToStopId, routeGroup, visible: true })),
     ...finds.map(({ id }) => ({ id, stopId, returnToStopId, routeGroup, visible: openFinds.has(stopId) })),
   ]);
 }

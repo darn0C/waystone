@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { actOne } from '../app/act-one.js';
-import { checklistTasks, nextVisibleTask, parseSavedProgress } from '../app/checklist.js';
+import { actOne } from '../app/poe2/act1/checklist-data.js';
+import { checklistTasks, nextVisibleTask, parseSavedProgress } from '../app/poe2/checklist.js';
 
 const tasks = checklistTasks(actOne);
 
