@@ -19,4 +19,11 @@ export const vaal = {
   href: '/poe2/act3/',
 };
 
-export const campaignActs = [ogham, vastiri, vaal];
+export const karui = {
+  number: 4,
+  name: 'Karui Islands',
+  summary: 'Kingsmarch, the search for the weapon, and the voyage to Oriath',
+  href: '/poe2/act4/',
+};
+
+export const campaignActs = [ogham, vastiri, vaal, karui];

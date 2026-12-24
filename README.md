@@ -9,16 +9,16 @@ Waystone is a second-monitor campaign tracker for Path of Exile. Open it beside 
 - **Pick up where you left off.** Each act saves its own checklist progress in your browser. Refreshing resumes from your saved steps. Use the Zone index to switch acts or jump to a zone in the current act. The next-act link sits below the route and gets a gold border when the main route is complete.
 - **Choose your route through Vastiri.** Act 2 suggests an order for the caravan branches and points back to any unfinished branch before the Horn. It ends at Jamanra on the Dreadnought.
 
-The home page opens the campaign picker. The PoE 2 tracker uses `/poe2/act1/`, `/poe2/act2/`, and `/poe2/act3/`. Progress stays in your browser. Waystone runs as a static Next.js site without an account or database.
+The home page opens the campaign picker. The PoE 2 tracker uses `/poe2/act1/` through `/poe2/act4/`. Progress stays in your browser. Waystone runs as a static Next.js site without an account or database.
 
-Route and reward references come from PoE2DB. [Act 1](https://poe2db.tw/us/Act_1) · [Act 2](https://poe2db.tw/us/Act_2) · [Act 3](https://poe2db.tw/us/Act_3)
+Route and reward references come from PoE2DB. [Act 1](https://poe2db.tw/us/Act_1) · [Act 2](https://poe2db.tw/us/Act_2) · [Act 3](https://poe2db.tw/us/Act_3) · [Act 4](https://poe2db.tw/us/Act_4)
 
 ## Roadmap
 
 - [x] Build the PoE 2 Act 1 route through Ogham.
 - [x] Build the PoE 2 Act 2 route through Vastiri.
 - [x] Build the PoE 2 Act 3 route through the Vaal Jungle.
-- [ ] Build the PoE 2 Act 4 route.
+- [x] Build the PoE 2 Act 4 route through the Karui Islands.
 - [ ] Build the PoE 2 Act 5 route.
 - [ ] Build the PoE 2 Act 6 route.
 - [ ] **Make creator guides shareable.** Let authors add step-specific instructions such as buying a crossbow before leaving town or swapping gems before a boss. Give each guide a link that readers can follow alongside Waystone’s rewards and finds.
