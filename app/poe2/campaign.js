@@ -33,4 +33,11 @@ export const oriath = {
   href: '/poe2/act5/',
 };
 
-export const campaignActs = [ogham, vastiri, vaal, karui, oriath];
+export const cataclysm = {
+  number: 6,
+  name: 'The Cataclysm',
+  summary: 'All That Remains, the rescue dreams, and the fight against the Beast',
+  href: '/poe2/act6/',
+};
+
+export const campaignActs = [ogham, vastiri, vaal, karui, oriath, cataclysm];
