@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { actOne } from './act-one';
-import { campaignActs, ogham } from './campaign';
-import { checklistTasks } from './checklist';
+import { actOne } from './poe2/act1/checklist-data';
+import { campaignActs, ogham } from './poe2/campaign';
+import { checklistTasks } from './poe2/checklist';
 import LegacyCampaignRoute from './legacy-campaign-route';
 
 const actOneBookmarks = [

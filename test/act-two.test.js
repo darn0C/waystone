@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { actTwo } from '../app/act-two.js';
-import { checklistTasks, nextVisibleTask } from '../app/checklist.js';
+import { actTwo } from '../app/poe2/act2/checklist-data.js';
+import { checklistTasks, nextVisibleTask } from '../app/poe2/checklist.js';
 
 const tasks = checklistTasks(actTwo, new Set(['lightless-passage']));
 const required = tasks.filter((task) => task.required).map((task) => task.id);
