@@ -33,3 +33,15 @@ test('only suggests the Arastas bells when the optional finds are open', () => {
   assert.equal(nextId(arastas, openBells), 'morning-bell');
   assert.equal(nextId([...arastas, 'morning-bell'], openBells), 'evening-bell');
 });
+
+test('keeps optional travel and boss steps in order around permanent rewards', () => {
+  assert.equal(nextId(['kingsmarch-intro', 'boat-charter']), 'journeys-end-exit');
+  assert.equal(nextId(['journeys-end-exit']), 'hartlin-verisium');
+  assert.equal(nextId(['hartlin-verisium']), 'dark-mists');
+  assert.equal(nextId(['well-of-passing']), 'silent-hall');
+  assert.equal(nextId(['ngamahu-tattoo']), 'yama-silver-coin');
+  assert.equal(nextId(['yama-silver-coin']), 'hinekora-tattoo');
+  for (const id of ['journeys-end-exit', 'hartlin-verisium', 'well-of-passing', 'yama-silver-coin']) {
+    assert.equal(story.includes(id), false);
+  }
+});

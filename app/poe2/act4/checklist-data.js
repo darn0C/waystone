@@ -16,7 +16,7 @@ export const actFour = [
     id: 'kedge-bay',
     name: 'Kedge Bay',
     area: 'Island · From Kingsmarch',
-    bonuses: [
+    detour: [
       { id: 'journeys-end-exit', text: 'Speak to Makoru to sail to Kedge Bay. Cross the shoreline to Journey’s End for the Dark Mists quest.' },
     ],
     finds: [
@@ -28,8 +28,10 @@ export const actFour = [
     id: 'journeys-end',
     name: 'Journey’s End',
     area: 'From Kedge Bay',
-    upgrades: [
+    detour: [
       { id: 'hartlin-verisium', text: 'Summon Tujen near Freya Hartlin. Defeat Captain Hartlin, take his Verisium, and bring it to Dannig in Kingsmarch for Verisium Spikes.' },
+    ],
+    upgrades: [
       { id: 'dark-mists', text: 'Use the waypoint to return to Journey’s End. Use the spikes on the Karui totems to free Freya, defeat Omniphobia, and return to Tujen in town. Use the Mist-shrouded Tome.', reward: '+2 Weapon Set Passives' },
     ],
   },
@@ -37,7 +39,7 @@ export const actFour = [
     id: 'isle-of-kin',
     name: 'Isle of Kin',
     area: 'Island · From Kingsmarch',
-    bonuses: [
+    detour: [
       { id: 'volcanic-warrens-exit', text: 'Speak to Makoru to sail to the Isle of Kin. Cross the quarry to the Volcanic Warrens to rescue Matiki.' },
     ],
     finds: [
@@ -51,7 +53,7 @@ export const actFour = [
     id: 'volcanic-warrens',
     name: 'Volcanic Warrens',
     area: 'From Isle of Kin',
-    bonuses: [
+    detour: [
       { id: 'rescue-matiki', text: 'Defeat Krutog, Lord of Kin, and free Matiki from his cage. Return to the ship in Kingsmarch and speak to Matiki to unlock the Eye of Hinekora.', reward: 'Eye of Hinekora access' },
     ],
     finds: [
@@ -62,8 +64,10 @@ export const actFour = [
     id: 'eye-of-hinekora',
     name: 'Eye of Hinekora',
     area: 'Island · After rescuing Matiki',
-    upgrades: [
+    detour: [
       { id: 'well-of-passing', text: 'Use Makoru’s sailing map after speaking to Matiki. At the Eye, speak to Matiki and Navali and look into the Well of Passing.' },
+    ],
+    upgrades: [
       { id: 'silent-hall', text: 'Pass Kaom’s, Maata’s, and Rakiata’s tests. Look for the Silent Hall past the third test and pay your respects at Navali’s Rest. Then find the entrance to the Halls of the Dead.', reward: '+5% Maximum Mana' },
     ],
   },
@@ -75,13 +79,15 @@ export const actFour = [
       { id: 'tawhoa-tattoo', text: 'Complete Tawhoa’s test and use its tattoo for either +5 Dexterity or +5% Lightning Resistance.', reward: 'Tawhoa’s Tattoo' },
       { id: 'tasalio-tattoo', text: 'Complete Tasalio’s test and use its tattoo for either +5 Intelligence or +5% Cold Resistance.', reward: 'Tasalio’s Tattoo' },
       { id: 'ngamahu-tattoo', text: 'Complete Ngamahu’s test and use its tattoo for either +5 Strength or +5% Fire Resistance.', reward: 'Ngamahu’s Tattoo' },
-      { id: 'yama-silver-coin', text: 'Defeat Yama the White, collect the Silver Coin, and enter the Trial of the Ancestors.' },
     ],
   },
   {
     id: 'trial-of-the-ancestors',
     name: 'Trial of the Ancestors',
     area: 'From Halls of the Dead',
+    detour: [
+      { id: 'yama-silver-coin', text: 'In the Halls of the Dead, defeat Yama the White, collect the Silver Coin, and enter the Trial of the Ancestors.' },
+    ],
     upgrades: [
       { id: 'hinekora-tattoo', text: 'Speak to Navali and claim and use the Tattoo of Hinekora. Return to Kingsmarch when finished.', reward: '+2 Weapon Set Passives' },
     ],
