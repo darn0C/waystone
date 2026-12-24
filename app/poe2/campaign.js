@@ -26,4 +26,11 @@ export const karui = {
   href: '/poe2/act4/',
 };
 
-export const campaignActs = [ogham, vastiri, vaal, karui];
+export const oriath = {
+  number: 5,
+  name: 'Oriath',
+  summary: 'Oriath Harbour to the Square of the Saviour',
+  href: '/poe2/act5/',
+};
+
+export const campaignActs = [ogham, vastiri, vaal, karui, oriath];
