@@ -379,7 +379,13 @@ progress {
 }
 
 .stop-status.finished { color: var(--green); }
-.stop-status.optional { color: var(--muted); }
+.stop-status.optional {
+  padding: 2px 6px;
+  border: 1px solid #556577;
+  border-radius: 4px;
+  background: #242e38;
+  color: #c2d0df;
+}
 
 .task {
   display: flex;

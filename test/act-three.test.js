@@ -21,6 +21,13 @@ test('takes the Large Soul Core back to Jungle Ruins before draining the Waterwa
   assert.equal(nextId('matlan-waterways-exit'), 'drain-waterways');
 });
 
+test('only includes Mystic Refuge in Next up when its finds are open', () => {
+  const completed = new Set(['chimeral-wetlands-exit']);
+  assert.equal(nextVisibleTask(tasks, completed)?.id, 'xyclucian');
+  const expanded = checklistTasks(actThree, new Set(['mystic-refuge']));
+  assert.equal(nextVisibleTask(expanded, completed)?.id, 'scrying-pool');
+});
+
 test('keeps the Venom Crypts, trial, and Azak Bog optional and returns to their parent route', () => {
   assert.equal(nextId('venom-draught'), 'infested-barrens-exit');
   assert.equal(nextId('xyclucian', 'travel-to-chaos'), 'chaos-ascendancy');
