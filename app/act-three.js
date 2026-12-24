@@ -75,25 +75,15 @@ export const actThree = [
     area: 'Level 36',
     route: [
       { id: 'xyclucian', text: 'Defeat Xyclucian, the Chimera, near the path to Jiquani’s Machinarium.' },
-      { id: 'machinarium-exit', text: 'Follow the path past the Chimera to Jiquani’s Machinarium.' },
+      { id: 'machinarium-exit', text: 'Follow the path past the Chimera to Jiquani’s Machinarium and activate the waypoint inside.' },
     ],
     upgrades: [
-      { id: 'chimeral-ultimatum', text: 'Pick up the Chimeral Inscribed Ultimatum from Xyclucian. Bring it to the Temple of Chaos to enter the trial.', reward: 'Ascendancy Trial Unlock' },
+      { id: 'chimeral-ultimatum', text: 'Pick up the Chimeral Inscribed Ultimatum before leaving the Wetlands. Keep it for the Trial of Chaos when you’re ready to return.', reward: 'Ascendancy Trial Unlock' },
     ],
     finds: [
       { id: 'ravaged-camp', text: 'Check the Ravaged Camp chest for a rare item.' },
       { id: 'toxic-bloom', text: 'Defeat the rare monster at Toxic Bloom for a magic amulet.' },
       { id: 'chimeral-wetlands-beacon', text: 'Clear and activate the Vaal Beacon for an Energised Crystal.' },
-    ],
-  },
-  {
-    id: 'temple-of-chaos',
-    name: 'The Temple of Chaos',
-    area: 'Level 38 · From Chimeral Wetlands',
-    returnToStopId: 'chimeral-wetlands',
-    upgrades: [
-      { id: 'travel-to-chaos', text: 'Take the side exit from Chimeral Wetlands to the Temple of Chaos and activate its waypoint so you can return later.' },
-      { id: 'chaos-ascendancy', text: 'Place the Chimeral Inscribed Ultimatum in the Temple Offering. Clear the four rounds and use the Altar of Ascendancy. This can grant your first pair of points, or your second pair if you already completed Act 2’s trial.', reward: '+2 Ascendancy Points' },
     ],
   },
   {
@@ -122,6 +112,16 @@ export const actThree = [
     finds: [
       { id: 'paquates-mechanism', text: 'Find Paquate’s Mechanism if you want to corrupt an item. The result can be harmful and can’t be undone.' },
       { id: 'jiquanis-sanctum-beacon', text: 'Clear and activate the Vaal Beacon for an Energised Crystal.' },
+    ],
+  },
+  {
+    id: 'temple-of-chaos',
+    name: 'The Temple of Chaos',
+    area: 'Level 38 · From Chimeral Wetlands',
+    returnToStopId: 'chimeral-wetlands',
+    upgrades: [
+      { id: 'travel-to-chaos', text: 'When you’re ready for the trial, use the waypoint to return to Chimeral Wetlands. Take the side exit to the Temple of Chaos and activate its waypoint.' },
+      { id: 'chaos-ascendancy', text: 'Place the Chimeral Inscribed Ultimatum in the Temple Offering. Clear the four rounds and use the Altar of Ascendancy. This can grant your first pair of points, or your second pair if you already completed Act 2’s trial.', reward: '+2 Ascendancy Points' },
     ],
   },
   {

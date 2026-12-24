@@ -17,7 +17,7 @@ test('starts at Sandswept Marsh and finishes with the voyage to Kingsmarch', () 
 });
 
 test('takes the Large Soul Core back to Jungle Ruins before draining the Waterways', () => {
-  assert.equal(nextId('sanctum-generators', 'large-soul-core'), 'matlan-waterways-exit');
+  assert.equal(nextId('xyclucian', 'machinarium-exit', 'sanctum-generators', 'large-soul-core', 'travel-to-chaos', 'chaos-ascendancy'), 'matlan-waterways-exit');
   assert.equal(nextId('matlan-waterways-exit'), 'drain-waterways');
 });
 
@@ -26,6 +26,12 @@ test('only includes Mystic Refuge in Next up when its finds are open', () => {
   assert.equal(nextVisibleTask(tasks, completed)?.id, 'xyclucian');
   const expanded = checklistTasks(actThree, new Set(['mystic-refuge']));
   assert.equal(nextVisibleTask(expanded, completed)?.id, 'scrying-pool');
+});
+
+test('guides players through the Machinarium and Sanctum before the Trial of Chaos', () => {
+  assert.equal(nextId('xyclucian', 'chimeral-ultimatum'), 'machinarium-exit');
+  assert.equal(nextId('xyclucian', 'chimeral-ultimatum', 'machinarium-exit'), 'machinarium-first-door');
+  assert.equal(nextId('sanctum-generators', 'large-soul-core'), 'travel-to-chaos');
 });
 
 test('keeps the Venom Crypts, trial, and Azak Bog optional and returns to their parent route', () => {
