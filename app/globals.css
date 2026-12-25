@@ -468,6 +468,106 @@ progress {
 
 .finds .task { padding-inline-start: 10px; }
 
+.checklist-actions,
+.guide-tools,
+.zone-note-header,
+.zone-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.checklist-actions, .guide-tools { justify-content: flex-end; }
+.guide-tools { position: relative; }
+
+.guide-button {
+  min-height: 29px;
+  padding: 4px 9px;
+  border: 1px solid #494a40;
+  border-radius: 6px;
+  background: #20221d;
+  color: #d5cbb8;
+  line-height: 1.25;
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guide-button:hover:not(:disabled) {
+  border-color: #82704f;
+  color: var(--gold);
+}
+
+.guide-primary {
+  padding-inline: 11px;
+  border-color: #715b37;
+  background: #2e281a;
+  color: var(--gold);
+}
+
+.guide-button:disabled { opacity: .55; cursor: default; }
+.guide-mode, .guide-feedback { color: var(--muted); font-size: .8rem; }
+
+.guide-feedback:not(:empty) { margin-block: 4px; }
+.guide-share-link {
+  flex-basis: 100%;
+  width: min(100%, 320px);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  font-size: .8rem;
+}
+
+.zone-note {
+  margin-block-start: 7px;
+  padding-block-start: 7px;
+  border-top: 1px solid var(--line);
+}
+
+.zone-note-header { justify-content: space-between; }
+.zone-note-header h4, .zone-note-editor label {
+  color: #d7c9ad;
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.zone-note-header .guide-button { margin-inline-start: auto; }
+
+.zone-note-text {
+  margin-block: 5px 2px;
+  padding: 8px 10px;
+  border-inline-start: 2px solid #70634c;
+  border-radius: 0 5px 5px 0;
+  background: #ffffff06;
+  color: #e7e2d5;
+  font-size: .9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.zone-note-editor textarea {
+  display: block;
+  width: 100%;
+  margin-block: 7px;
+  padding: 8px 10px;
+  border: 1px solid #555347;
+  border-radius: 6px;
+  background: #141510;
+  color: inherit;
+  font: inherit;
+  font-size: .9rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.note-remove { margin-inline-start: auto; }
+
 .next-act {
   display: flex;
   justify-content: space-between;

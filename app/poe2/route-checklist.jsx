@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { campaignActs } from './campaign';
+import { guideLinkPrefix, noteStorageKey } from './creator-notes';
+import ZoneNote, { GuideActions, useCreatorGuide } from './zone-note';
 import { checklistTasks, nextVisibleTask, parseSavedProgress } from './checklist';
 
 const emptyProgress = new Set();
@@ -18,7 +20,7 @@ function readProgress(stops, storageKey) {
 
 function clearZoneJump() {
   const { pathname, search, hash } = window.location;
-  if (hash) window.history.replaceState(window.history.state, '', pathname + search);
+  if (hash && !hash.startsWith(guideLinkPrefix)) window.history.replaceState(window.history.state, '', pathname + search);
 }
 
 function returnToStart() {
@@ -50,7 +52,7 @@ function isUpgradeDetour(stop) {
   return !stop.route && !stop.detour?.length && Boolean(stop.upgrades?.length);
 }
 
-function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
+function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps, noteProps }) {
   const { id, name, visit, area, route, detour, upgrades, bonuses, finds } = stop;
   const permanentUpgrade = isUpgradeDetour(stop);
 
@@ -101,12 +103,13 @@ function Stop({ stop, current, finished, findsOpen, toggleFinds, taskProps }) {
             <Tasks tasks={finds} {...taskProps} />
           </details>
         )}
+        <ZoneNote stop={stop} {...noteProps} />
       </section>
     </li>
   );
 }
 
-function ZoneIndex({ act, stops, activeStop, finishedStops }) {
+function ZoneIndex({ act, stops, activeStop, finishedStops, guideHash, jumpToAnchor }) {
   return (
     <aside className="sidebar">
       <nav aria-labelledby="zone-nav-title">
@@ -117,7 +120,7 @@ function ZoneIndex({ act, stops, activeStop, finishedStops }) {
 
             return (
               <li key={number} data-expanded={current || undefined}>
-                <Link className="act-index-link" href={current ? '#top' : href} aria-current={current ? 'page' : undefined}>
+                <Link className="act-index-link" href={current ? '#top' : href + guideHash} onClick={current ? jumpToAnchor : undefined} aria-current={current ? 'page' : undefined}>
                   <span>Act {number} <span className="act-index-name">· {name}</span></span>
                   <span className="act-index-chevron" aria-hidden="true" />
                 </Link>
@@ -127,6 +130,7 @@ function ZoneIndex({ act, stops, activeStop, finishedStops }) {
                       <li key={stop.id}>
                         <a
                           href={'#' + stop.id}
+                          onClick={jumpToAnchor}
                           aria-current={stop.id === activeStop ? 'step' : undefined}
                           className={!stop.route ? 'optional-link' : undefined}
                           data-permanent-upgrade={isUpgradeDetour(stop) || undefined}
@@ -156,6 +160,10 @@ export default function RouteChecklist({ act, stops }) {
   const storageKey = 'waystone:poe2:act-' + act.number + ':progress:v1';
   const [savedProgress, setSavedProgress] = useState(null);
   const [openFinds, setOpenFinds] = useState(() => new Set());
+  const creatorGuide = useCreatorGuide();
+  const { draftNotes, view, ready, saveNote } = creatorGuide;
+  const notes = view ? view.notes : draftNotes;
+  const guideHash = view?.hash ?? '';
   const completed = savedProgress ?? emptyProgress;
   const resumeOnReload = useRef(false);
 
@@ -191,6 +199,13 @@ export default function RouteChecklist({ act, stops }) {
     const target = step?.getClientRects().length ? step : step?.closest('.stop');
     target?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }, [savedProgress, upcomingId]);
+
+  function jumpToAnchor(event) {
+    if (!guideHash) return;
+    event.preventDefault();
+    const id = event.currentTarget.hash.slice(1);
+    document.getElementById(id)?.scrollIntoView();
+  }
 
   function toggleFinds(stopId, open) {
     setOpenFinds((previous) => {
@@ -251,7 +266,14 @@ export default function RouteChecklist({ act, stops }) {
       </header>
 
       <main className="shell layout" id="top">
-        <ZoneIndex act={act} stops={stops} activeStop={activeStop} finishedStops={finishedStops} />
+        <ZoneIndex
+          act={act}
+          stops={stops}
+          activeStop={activeStop}
+          finishedStops={finishedStops}
+          guideHash={guideHash}
+          jumpToAnchor={jumpToAnchor}
+        />
 
         <div className="route-column">
           <section className="hero" data-act={act.number} aria-labelledby="act-title">
@@ -265,25 +287,36 @@ export default function RouteChecklist({ act, stops }) {
           <section aria-labelledby="checklist-title" className="checklist">
             <div className="checklist-heading">
               <h2 id="checklist-title">Route checklist</h2>
-              <a href="#zone-nav-title" className="zone-jump">Zone index</a>
+              <div className="checklist-actions">
+                <a href="#zone-nav-title" className="zone-jump" onClick={jumpToAnchor}>Zone index</a>
+                <GuideActions {...creatorGuide} />
+              </div>
             </div>
             <ol className="stops">
-              {stops.map((stop) => (
-                <Stop
-                  key={stop.id}
-                  stop={stop}
-                  current={stop.id === activeStop}
-                  finished={finishedStops.has(stop.id)}
-                  findsOpen={openFinds.has(stop.id)}
-                  toggleFinds={toggleFinds}
-                  taskProps={taskProps}
-                />
-              ))}
+              {stops.map((stop) => {
+                const key = noteStorageKey(act.number, stop.id);
+                return (
+                  <Stop
+                    key={stop.id}
+                    stop={stop}
+                    current={stop.id === activeStop}
+                    finished={finishedStops.has(stop.id)}
+                    findsOpen={openFinds.has(stop.id)}
+                    toggleFinds={toggleFinds}
+                    taskProps={taskProps}
+                    noteProps={{
+                      note: notes?.get(key),
+                      editable: ready && !view,
+                      saveNote: (value) => saveNote(key, value),
+                    }}
+                  />
+                );
+              })}
             </ol>
           </section>
 
           {nextAct && (
-            <Link className="next-act" href={nextAct.href} data-act-complete={routeFinished || undefined}>
+            <Link className="next-act" href={nextAct.href + guideHash} data-act-complete={routeFinished || undefined}>
               <span>
                 <span className="eyebrow">Next act</span>
                 <strong>Act {nextAct.number} · {nextAct.name}</strong>
