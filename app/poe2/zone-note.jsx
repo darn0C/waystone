@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { decodeGuide, encodeGuide, normalizeNote, noteLimit, guideLinkPrefix, viewedGuideKey } from './creator-notes';
 import { guideZones } from './guide-zones';
 
@@ -84,6 +84,9 @@ export function GuideActions({ ready, view, draftNotes }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [shareLink, setShareLink] = useState('');
+  const copyTimer = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
   if (!ready) return null;
 
@@ -98,6 +101,7 @@ export function GuideActions({ ready, view, draftNotes }) {
   }
 
   async function share() {
+    window.clearTimeout(copyTimer.current);
     setBusy(true);
     setShareLink('');
     setMessage('');
@@ -114,6 +118,7 @@ export function GuideActions({ ready, view, draftNotes }) {
       try {
         await navigator.clipboard.writeText(link.href);
         setMessage('Guide link copied.');
+        copyTimer.current = window.setTimeout(() => setMessage(''), 5000);
       } catch {
         setShareLink(link.href);
         setMessage('Select and copy the guide link.');
