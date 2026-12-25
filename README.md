@@ -30,7 +30,6 @@ Route and reward references come from PoE2DB. [Act 1](https://poe2db.tw/us/Act_1
 - [x] Build the PoE 2 Act 5 route through Oriath.
 - [x] Build the PoE 2 Act 6 route through the Cataclysm to the Ziggurat Refuge.
 - [x] Share zone-level creator notes as read-only guides.
-- [ ] Add creator notes to individual checkpoints.
 - [ ] **Add the PoE 1 campaign.** Reuse the checklist and navigation, with support for gem rewards, bandit choices, and other game-specific decisions.
 - [ ] **Show build progression alongside the route.** Add passive-tree milestones and explore Path of Building import for both games.
 
