@@ -1,15 +1,23 @@
 # Waystone
 
-Waystone is a second-monitor campaign tracker for Path of Exile. Open it beside the game to see where to head next, which permanent upgrades are worth a detour, and what useful loot is nearby. The campaign starts with Path of Exile 2.
+Waystone is a second-monitor campaign tracker for Path of Exile 2. Follow all six acts zone by zone, check off objectives as you play, and see which permanent upgrades and optional finds are nearby. [Open Waystone](https://waystone-4k6.pages.dev/)
 
 ## Leveling with Waystone
 
-- **Follow the campaign zone by zone.** The main route tracks quests, bosses, town visits, and exits. Permanent upgrades get a separate callout, and optional finds can be expanded when you want them.
-- **Check a step and keep playing.** “Next up” and auto-scroll follow the same target. The checklist pays attention to unfinished steps in the current zone, permanent upgrades, and expanded finds. You can join a run midway and check off the steps you actually do.
-- **Pick up where you left off.** Each act saves its own checklist progress in your browser. Refreshing resumes from your saved steps. Use the Zone index to switch acts or jump to a zone in the current act. The next-act link sits below the route and gets a gold border when the main route is complete.
-- **Choose your route through Vastiri.** Act 2 suggests an order for the caravan branches and points back to any unfinished branch before the Horn. It ends at Jamanra on the Dreadnought.
+- **Follow the route.** Each zone lists its main objectives and permanent upgrades. Expand optional finds when you want to see what else is nearby.
+- **Check a step and keep playing.** “Next up” and auto-scroll use the same target. The checklist can return you to an unfinished objective after a detour and handle branches that can be completed in any order, such as the rescue dreams in Act 6.
+- **Pick up mid-run.** Check off the steps you actually do. Refreshing resumes from your saved progress, and the zone index lets you jump to any zone or act.
+- **Share a creator guide.** Add a note to any zone and use **Share guide** in the navbar to copy one link for your notes across all six acts. Readers see the notes inline alongside the checklist.
 
-The home page opens the campaign picker. The PoE 2 tracker uses `/poe2/act1/` through `/poe2/act6/`. Progress stays in your browser. Waystone runs as a static Next.js site without an account or database.
+## How it works
+
+**Route data and checklist behavior.** Each act defines its route, permanent upgrades, and optional finds as data. The same checklist renders every act and uses those categories to decide what comes next. Stable zone and checkpoint IDs let saved progress and guide notes stay attached to their entries when the wording or display order changes.
+
+**Guides as links.** Waystone compresses versioned JSON containing act numbers, zone IDs, and note text, then encodes it in the URL fragment after `#guide=`. Browsers keep fragments out of the HTTP request. The app validates and opens the guide on the client, so a link works as a read-only snapshot without an account, a database, or a guide lookup API. Editing your draft creates a new snapshot when you share it again.
+
+**Progress stays in the browser.** Regular campaign progress and draft notes use `localStorage`. A shared guide has its own checklist progress per act in the tab’s `sessionStorage`. A fresh tab starts unchecked, and refreshing that tab keeps its checkmarks. The share link itself carries only notes.
+
+**Build and hosting.** Waystone uses React, Next.js, and plain CSS. Next.js exports the site to static files, Cloudflare Pages deploys `main` to production and builds previews from feature branches, and GitHub Actions runs lint, tests, and the static build. The tests cover route ordering, detours, saved progress, and guide payload validation.
 
 Route and reward references come from PoE2DB. [Act 1](https://poe2db.tw/us/Act_1) · [Act 2](https://poe2db.tw/us/Act_2) · [Act 3](https://poe2db.tw/us/Act_3) · [Act 4](https://poe2db.tw/us/Act_4) · [Act 5](https://poe2db.tw/us/Act_5) · [Act 6](https://poe2db.tw/us/Act_6)
 
@@ -21,7 +29,8 @@ Route and reward references come from PoE2DB. [Act 1](https://poe2db.tw/us/Act_1
 - [x] Build the PoE 2 Act 4 route through the Karui Islands.
 - [x] Build the PoE 2 Act 5 route through Oriath.
 - [x] Build the PoE 2 Act 6 route through the Cataclysm to the Ziggurat Refuge.
-- [ ] **Make creator guides shareable.** Let authors add step-specific instructions such as buying a crossbow before leaving town or swapping gems before a boss. Give each guide a link that readers can follow alongside Waystone’s rewards and finds.
+- [x] Share zone-level creator notes as read-only guides.
+- [ ] Add creator notes to individual checkpoints.
 - [ ] **Add the PoE 1 campaign.** Reuse the checklist and navigation, with support for gem rewards, bandit choices, and other game-specific decisions.
 - [ ] **Show build progression alongside the route.** Add passive-tree milestones and explore Path of Building import for both games.
 
