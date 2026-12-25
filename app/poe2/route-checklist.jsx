@@ -9,9 +9,10 @@ import { checklistTasks, nextVisibleTask, parseSavedProgress } from './checklist
 
 const emptyProgress = new Set();
 
-function readProgress(stops, storageKey) {
+function readProgress(stops, storageKey, viewingGuide) {
   try {
-    return parseSavedProgress(window.localStorage.getItem(storageKey), checklistTasks(stops));
+    const storage = viewingGuide ? window.sessionStorage : window.localStorage;
+    return parseSavedProgress(storage.getItem(storageKey), checklistTasks(stops));
   } catch {
     // The browser may block access to storage.
   }
@@ -28,7 +29,7 @@ function returnToStart() {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function Tasks({ tasks, completed, toggle }) {
+function Tasks({ tasks, completed, toggle, disabled }) {
   return (
     <ul className="tasks">
       {tasks.map(({ id, text, reward }) => (
@@ -37,6 +38,7 @@ function Tasks({ tasks, completed, toggle }) {
             <input
               type="checkbox"
               checked={completed.has(id)}
+              disabled={disabled}
               onChange={() => toggle(id)}
             />
             <span className="task-text">{text}</span>
@@ -157,26 +159,31 @@ function ZoneIndex({ act, stops, activeStop, finishedStops, guideHash, jumpToAnc
 export default function RouteChecklist({ act, stops }) {
   const actLabel = 'Act ' + act.number;
   const nextAct = campaignActs.find(({ number }) => number === act.number + 1);
-  const storageKey = 'waystone:poe2:act-' + act.number + ':progress:v1';
+  const progressKey = 'waystone:poe2:act-' + act.number + ':progress:v1';
   const [savedProgress, setSavedProgress] = useState(null);
   const [openFinds, setOpenFinds] = useState(() => new Set());
   const creatorGuide = useCreatorGuide();
   const { draftNotes, view, ready, saveNote } = creatorGuide;
   const notes = view ? view.notes : draftNotes;
   const guideHash = view?.hash ?? '';
-  const completed = savedProgress ?? emptyProgress;
+  const viewingGuide = Boolean(view);
+  const canTrackProgress = ready && (!view || Boolean(view.notes));
+  const storageKey = canTrackProgress ? progressKey + guideHash : null;
+  const activeProgress = savedProgress?.key === storageKey ? savedProgress.completed : null;
+  const completed = activeProgress ?? emptyProgress;
   const resumeOnReload = useRef(false);
 
   useEffect(() => {
-    const stored = readProgress(stops, storageKey);
+    if (!storageKey) return;
+    const stored = readProgress(stops, storageKey, viewingGuide);
     const navigation = window.performance.getEntriesByType('navigation')[0];
     resumeOnReload.current = stored !== null && navigation?.type === 'reload';
     const scrollRestoration = window.history.scrollRestoration;
     if (resumeOnReload.current) window.history.scrollRestoration = 'manual';
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Read browser-only storage after hydration.
-    setSavedProgress((previous) => previous ?? stored ?? emptyProgress);
+    setSavedProgress((previous) => previous?.key === storageKey ? previous : { key: storageKey, completed: stored ?? emptyProgress });
     return () => { window.history.scrollRestoration = scrollRestoration; };
-  }, [stops, storageKey]);
+  }, [stops, storageKey, viewingGuide]);
 
   const routeTasks = stops.flatMap((stop) => stop.route ?? []);
 
@@ -185,20 +192,20 @@ export default function RouteChecklist({ act, stops }) {
   const upcomingId = upcomingTask?.id;
 
   useEffect(() => {
-    if (!savedProgress || !resumeOnReload.current) return;
+    if (!activeProgress || !resumeOnReload.current) return;
     resumeOnReload.current = false;
 
-    if (savedProgress.size === 0) {
+    if (activeProgress.size === 0) {
       returnToStart();
       return;
     }
 
     clearZoneJump();
-    const resumeId = upcomingId ?? [...savedProgress].at(-1);
+    const resumeId = upcomingId ?? [...activeProgress].at(-1);
     const step = document.getElementById('step-' + resumeId);
     const target = step?.getClientRects().length ? step : step?.closest('.stop');
     target?.scrollIntoView({ block: 'center', behavior: 'instant' });
-  }, [savedProgress, upcomingId]);
+  }, [activeProgress, upcomingId]);
 
   function jumpToAnchor(event) {
     if (!guideHash) return;
@@ -218,14 +225,16 @@ export default function RouteChecklist({ act, stops }) {
   }
 
   function toggle(id) {
-    const next = new Set(savedProgress ?? readProgress(stops, storageKey) ?? emptyProgress);
+    if (!storageKey) return;
+    const next = new Set(activeProgress ?? readProgress(stops, storageKey, viewingGuide) ?? emptyProgress);
     const checking = !next.has(id);
     if (checking) next.add(id);
     else next.delete(id);
 
-    setSavedProgress(next);
+    setSavedProgress({ key: storageKey, completed: next });
     try {
-      window.localStorage.setItem(storageKey, JSON.stringify([...next]));
+      const storage = viewingGuide ? window.sessionStorage : window.localStorage;
+      storage.setItem(storageKey, JSON.stringify([...next]));
     } catch {
       // Keep the checklist usable for this visit if the browser refuses the write.
     }
@@ -251,7 +260,7 @@ export default function RouteChecklist({ act, stops }) {
     stops.filter((stop) => stop.route?.every((task) => completed.has(task.id))).map((stop) => stop.id),
   );
   const activeStop = upcomingTask?.stopId;
-  const taskProps = { completed, toggle };
+  const taskProps = { completed, toggle, disabled: !canTrackProgress };
 
   return (
     <>
