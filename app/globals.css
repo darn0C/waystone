@@ -43,6 +43,14 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
   gap: 16px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 2vw, 20px);
+  min-width: 0;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -468,7 +476,6 @@ progress {
 
 .finds .task { padding-inline-start: 10px; }
 
-.checklist-actions,
 .guide-tools,
 .zone-note-header,
 .zone-note-actions {
@@ -478,8 +485,24 @@ progress {
   gap: 6px 10px;
 }
 
-.checklist-actions, .guide-tools { justify-content: flex-end; }
+.guide-tools { justify-content: flex-end; }
 .guide-tools { position: relative; }
+.guide-tools .guide-button { white-space: nowrap; }
+
+.guide-result {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 24px));
+}
+
+.guide-result:has(.guide-feedback:not(:empty)) {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
 
 .guide-button {
   min-height: 29px;
@@ -525,7 +548,7 @@ progress {
 
 .zone-note {
   margin-block-start: 7px;
-  padding-block-start: 7px;
+  padding-block-start: 10px;
   border-top: 1px solid var(--line);
 }
 
@@ -554,7 +577,7 @@ progress {
 .zone-note-editor textarea {
   display: block;
   width: 100%;
-  margin-block: 7px;
+  margin-block: 8px 14px;
   padding: 8px 10px;
   border: 1px solid #555347;
   border-radius: 6px;
@@ -627,5 +650,6 @@ progress {
   .brand { gap: 8px; font-size: 1.2rem; }
   .brand-mark { width: 13px; height: 13px; }
   .progress-group { font-size: .8rem; }
+  .guide-mode { max-width: 9ch; text-align: end; }
   .progress-group progress { display: none; }
 }

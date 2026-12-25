@@ -258,9 +258,12 @@ export default function RouteChecklist({ act, stops }) {
       <header className="site-header">
         <div className="shell header-content">
           <Link href="/" className="brand"><span className="brand-mark" aria-hidden="true" />Waystone</Link>
-          <div className="progress-group">
-            <span role="status">{routeFinished ? actLabel + ' complete' : routeCount + ' / ' + routeTasks.length + ' route steps'}</span>
-            <progress aria-label={actLabel + ' main route progress'} value={routeCount} max={routeTasks.length} />
+          <div className="header-actions">
+            <div className="progress-group">
+              <span role="status">{routeFinished ? actLabel + ' complete' : routeCount + ' / ' + routeTasks.length + ' route steps'}</span>
+              <progress aria-label={actLabel + ' main route progress'} value={routeCount} max={routeTasks.length} />
+            </div>
+            <GuideActions ready={ready} view={view} draftNotes={draftNotes} />
           </div>
         </div>
       </header>
@@ -287,10 +290,7 @@ export default function RouteChecklist({ act, stops }) {
           <section aria-labelledby="checklist-title" className="checklist">
             <div className="checklist-heading">
               <h2 id="checklist-title">Route checklist</h2>
-              <div className="checklist-actions">
-                <a href="#zone-nav-title" className="zone-jump" onClick={jumpToAnchor}>Zone index</a>
-                <GuideActions {...creatorGuide} />
-              </div>
+              <a href="#zone-nav-title" className="zone-jump" onClick={jumpToAnchor}>Zone index</a>
             </div>
             <ol className="stops">
               {stops.map((stop) => {

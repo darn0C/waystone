@@ -77,17 +77,10 @@ export function useCreatorGuide() {
     }
   }
 
-  function exitGuide() {
-    const url = new URL(window.location.href);
-    url.hash = '';
-    window.history.replaceState(window.history.state, '', url);
-    setView(null);
-  }
-
-  return { draftNotes, view, ready, saveNote, exitGuide };
+  return { draftNotes, view, ready, saveNote };
 }
 
-export function GuideActions({ ready, view, draftNotes, exitGuide }) {
+export function GuideActions({ ready, view, draftNotes }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [shareLink, setShareLink] = useState('');
@@ -100,7 +93,6 @@ export function GuideActions({ ready, view, draftNotes, exitGuide }) {
         <span className="guide-mode" role="status">
           {view.loading ? 'Opening guide…' : view.notes ? 'Viewing shared guide' : 'This guide link is invalid.'}
         </span>
-        <button className="guide-button" type="button" onClick={exitGuide}>Exit guide</button>
       </div>
     );
   }
@@ -138,16 +130,18 @@ export function GuideActions({ ready, view, draftNotes, exitGuide }) {
       <button className="guide-button guide-primary" type="button" disabled={busy || !draftNotes.size} onClick={share}>
         {busy ? 'Creating link…' : 'Share guide'}
       </button>
-      <span className="guide-feedback" role="status">{message}</span>
-      {shareLink && (
-        <input
-          className="guide-share-link"
-          aria-label="Guide share link"
-          readOnly
-          value={shareLink}
-          onFocus={(event) => event.target.select()}
-        />
-      )}
+      <div className="guide-result">
+        <p className="guide-feedback" role="status">{message}</p>
+        {shareLink && (
+          <input
+            className="guide-share-link"
+            aria-label="Guide share link"
+            readOnly
+            value={shareLink}
+            onFocus={(event) => event.target.select()}
+          />
+        )}
+      </div>
     </div>
   );
 }
