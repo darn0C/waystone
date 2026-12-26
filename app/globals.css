@@ -12,7 +12,12 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
 a { color: inherit; }
 p, h1, h2, h3, h4 { margin: 0; }
 ol, ul { list-style: none; margin: 0; padding: 0; }
@@ -25,6 +30,18 @@ ol, ul { list-style: none; margin: 0; padding: 0; }
 .shell {
   width: min(100% - 48px, 1192px);
   margin-inline: auto;
+}
+
+.site-credit {
+  margin-block-start: auto;
+  padding-block: 14px 24px;
+  color: var(--muted);
+  font-size: .8rem;
+  text-align: center;
+}
+
+.site-credit a {
+  text-underline-offset: 3px;
 }
 
 .site-header {

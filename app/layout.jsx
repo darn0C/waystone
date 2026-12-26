@@ -7,5 +7,14 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <footer className="shell site-credit">
+          Built by <a href="https://github.com/darn0C">darn0C</a>
+        </footer>
+      </body>
+    </html>
+  );
 }
