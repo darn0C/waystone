@@ -1,11 +1,12 @@
+import { actMetadata } from '../../site-metadata';
 import { vaal } from '../campaign';
 import { actThree } from './checklist-data';
 import RouteChecklist from '../route-checklist';
 
-export const metadata = {
-  title: 'PoE 2 Act 3 · Waystone',
-  description: 'Follow the Vaal jungle route through Utzaal, with permanent upgrades and optional detours.',
-};
+export const metadata = actMetadata(
+  vaal,
+  'Follow the Vaal Jungle route to the Black Chambers, with permanent upgrades, optional detours, and the Trial of Chaos.',
+);
 
 export default function ActThree() {
   return <RouteChecklist act={vaal} stops={actThree} />;

@@ -1,11 +1,12 @@
+import { actMetadata } from '../../site-metadata';
 import { karui } from '../campaign';
 import { actFour } from './checklist-data';
 import RouteChecklist from '../route-checklist';
 
-export const metadata = {
-  title: 'PoE 2 Act 4 · Waystone',
-  description: 'Follow the Karui islands from Kingsmarch through the voyage to Oriath, with permanent upgrades and optional finds.',
-};
+export const metadata = actMetadata(
+  karui,
+  'Sail from Kingsmarch to find the three weapon pieces, track permanent upgrades and optional finds, and finish the voyage to Oriath.',
+);
 
 export default function ActFour() {
   return <RouteChecklist act={karui} stops={actFour} />;

@@ -3,6 +3,13 @@ import { actOne } from './poe2/act1/checklist-data';
 import { campaignActs, ogham } from './poe2/campaign';
 import { checklistTasks } from './poe2/checklist';
 import LegacyCampaignRoute from './legacy-campaign-route';
+import { pageMetadata } from './site-metadata';
+
+export const metadata = pageMetadata({
+  title: 'Waystone | Path of Exile 2 Campaign Tracker',
+  description: 'Track all six Path of Exile 2 acts zone by zone, find permanent upgrades, and share creator guides. Built to use on a second monitor while leveling.',
+  path: '/',
+});
 
 const actOneBookmarks = [
   '#zone-nav-title',
