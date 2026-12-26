@@ -1,8 +1,9 @@
 import './globals.css';
+import { siteUrl } from './site-metadata';
 
 export const metadata = {
-  title: 'Waystone — Campaign Tracker',
-  description: 'A second-monitor campaign checklist for Path of Exile and Path of Exile 2.',
+  metadataBase: new URL(siteUrl),
+  title: 'Waystone',
 };
 
 export default function RootLayout({ children }) {
